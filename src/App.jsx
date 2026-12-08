@@ -2240,7 +2240,7 @@ function SabineAppContent() {
             </div>
             <p className="text-[11px] text-[#6E7570] flex items-center gap-1.5 mt-0.5">
               <ShieldCheck className="w-3.5 h-3.5 text-[#5B7A67]" />
-              100% Zwanger-proof • Doel: 53,0 kg ({goals.kcal} kcal)
+              Doel: 53,0 kg ({goals.kcal} kcal)
             </p>
           </div>
           <button
