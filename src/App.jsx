@@ -281,7 +281,348 @@ export const INITIAL_RECIPES = [
   },
   {
     id: 'lunch-togo-2',
-    pregnancyTip: "De snelste manier om voor het slapengaan 350 kcal extra binnen te krijgen."
+    name: 'Volkoren Wrap met Kipfilet, Avocado & Feta',
+    title: 'Volkoren Wrap met Kipfilet, Avocado & Feta',
+    category: 'Lunch To-Go',
+    prepTime: '10 min',
+    shiftTag: 'Koud mee',
+    kcal: 590,
+    protein: 35,
+    carbs: 46,
+    fat: 29,
+    ingredients: [
+      { name: 'Grote volkoren wrap', amount: 1, unit: 'stuk' },
+      { name: 'Gebakken kipfilet (reepjes)', amount: 100, unit: 'g' },
+      { name: 'Avocado', amount: 0.5, unit: 'stuk' },
+      { name: 'Feta', amount: 35, unit: 'g' },
+      { name: 'Komkommer & veldsla', amount: 50, unit: 'g' },
+      { name: 'Yoghurtdressing', amount: 15, unit: 'g' }
+    ],
+    steps: [
+      'Bak de kipreepjes volledig gaar en laat even afkoelen.',
+      'Prak de avocado op de wrap en verdeel de kip, verkruimelde feta, gewassen sla en komkommer erover.',
+      'Besprenkel met yoghurtdressing, rol strak op en wikkel in folie.'
+    ],
+    pregnancyTip: 'Gepasteuriseerde feta uit de supermarkt is veilig; was sla en komkommer altijd goed.'
+  },
+  {
+    id: 'lunch-togo-3',
+    name: 'Couscous Salade met Feta, Kikkererwten & Olijfolie',
+    title: 'Couscous Salade met Feta, Kikkererwten & Olijfolie',
+    category: 'Lunch To-Go',
+    prepTime: '10 min',
+    shiftTag: 'Koud mee',
+    kcal: 620,
+    protein: 23,
+    carbs: 74,
+    fat: 25,
+    ingredients: [
+      { name: 'Volkoren couscous (onbereid)', amount: 75, unit: 'g' },
+      { name: 'Kikkererwten (uit blik, afgespoeld)', amount: 80, unit: 'g' },
+      { name: 'Feta', amount: 45, unit: 'g' },
+      { name: 'Extra vierge olijfolie', amount: 15, unit: 'ml' },
+      { name: 'Komkommer & tomaat', amount: 80, unit: 'g' }
+    ],
+    steps: [
+      'Overgiet de couscous met kokend water volgens de verpakking en laat 5 minuten wellen.',
+      'Roer los met een vork en meng de olijfolie erdoor.',
+      'Schep de afgespoelde kikkererwten, blokjes feta, komkommer en tomaat erdoor.'
+    ],
+    pregnancyTip: 'Ideaal om in 2 porties tegelijk klaar te maken voor opeenvolgende dagdiensten.'
+  },
+  {
+    id: 'lunch-togo-4',
+    name: 'Wrap met Tonijnsalade, Mais & Hardgekookt Ei',
+    title: 'Wrap met Tonijnsalade, Mais & Hardgekookt Ei',
+    category: 'Lunch To-Go',
+    prepTime: '10 min',
+    shiftTag: 'Koud mee',
+    kcal: 580,
+    protein: 36,
+    carbs: 46,
+    fat: 28,
+    ingredients: [
+      { name: 'Grote volkoren wrap', amount: 1, unit: 'stuk' },
+      { name: 'Tonijn in water of olie (uitgelekt)', amount: 80, unit: 'g' },
+      { name: 'Hardgekookt ei', amount: 1, unit: 'stuk' },
+      { name: 'Mayonaise', amount: 20, unit: 'g' },
+      { name: 'Mais (uit blik)', amount: 30, unit: 'g' }
+    ],
+    steps: [
+      'Kook het ei in 8–9 minuten volledig hard en pel het.',
+      'Meng de uitgelekte tonijn met mayonaise, mais en het fijngeprakte hardgekookte ei.',
+      'Verdeel over de wrap en rol stevig op.'
+    ],
+    pregnancyTip: 'Tonijn uit blik is verhit geweest en veilig (max. 2 keer per week vis tijdens zwangerschap).'
+  },
+  {
+    id: 'lunch-togo-5',
+    name: 'Koude Soba Noodles met Edamame & Sesam-Pindadressing',
+    title: 'Koude Soba Noodles met Edamame & Sesam-Pindadressing',
+    category: 'Lunch To-Go',
+    prepTime: '12 min',
+    shiftTag: 'Koud mee',
+    kcal: 590,
+    protein: 28,
+    carbs: 66,
+    fat: 23,
+    ingredients: [
+      { name: 'Soba noodles (ongekookt)', amount: 80, unit: 'g' },
+      { name: 'Edamame boontjes (ontdooid)', amount: 60, unit: 'g' },
+      { name: 'Hardgekookt ei', amount: 1, unit: 'stuk' },
+      { name: 'Pindakaas', amount: 15, unit: 'g' },
+      { name: 'Sojasaus & sesamolie', amount: 15, unit: 'ml' }
+    ],
+    steps: [
+      'Kook de soba noodles in 5 minuten gaar en spoel direct koud af.',
+      'Klop een dressing van pindakaas, warm water, sojasaus en sesamolie.',
+      'Meng door de noodles met edamame en leg het gehalveerde hardgekookte ei erop.'
+    ],
+    pregnancyTip: 'Soba noodles smaken koud uitstekend en kosten op het werk geen wachttijd bij de magnetron.'
+  },
+  // 3. LUNCH THUIS
+  {
+    id: 'lunch-thuis-1',
+    name: 'Uitsmijter XXL met Gesmolten Jonge Kaas & Avocado',
+    title: 'Uitsmijter XXL met Gesmolten Jonge Kaas & Avocado',
+    category: 'Lunch Thuis',
+    prepTime: '12 min',
+    shiftTag: 'Thuis',
+    kcal: 680,
+    protein: 35,
+    carbs: 50,
+    fat: 38,
+    ingredients: [
+      { name: 'Meergranenbrood', amount: 3, unit: 'sneetjes' },
+      { name: 'Eieren', amount: 3, unit: 'stuks' },
+      { name: 'Jonge kaas (plakken)', amount: 40, unit: 'g' },
+      { name: 'Avocado', amount: 0.5, unit: 'stuk' },
+      { name: 'Boter (om in te bakken)', amount: 10, unit: 'g' }
+    ],
+    steps: [
+      'Smelt de boter in een ruime koekenpan en breek de 3 eieren erboven.',
+      'Leg de plakken jonge kaas op het eiwit en doe een deksel op de pan zodat zowel de kaas smelt als het eigeel volledig stolt.',
+      'Leg op de 3 boterhammen en serveer met plakjes avocado.'
+    ],
+    pregnancyTip: 'Gebruik een deksel op de pan zodat de dooiers helemaal gaar zijn.'
+  },
+  {
+    id: 'lunch-thuis-2',
+    name: 'Dubbele Tosti Jonge Kaas, Verhitte Ham & Mayo',
+    title: 'Dubbele Tosti Jonge Kaas, Verhitte Ham & Mayo',
+    category: 'Lunch Thuis',
+    prepTime: '8 min',
+    shiftTag: 'Thuis',
+    kcal: 630,
+    protein: 32,
+    carbs: 54,
+    fat: 32,
+    ingredients: [
+      { name: 'Meergranenbrood', amount: 3, unit: 'sneetjes' },
+      { name: 'Jonge kaas', amount: 50, unit: 'g' },
+      { name: 'Achterham', amount: 40, unit: 'g' },
+      { name: 'Mayonaise', amount: 15, unit: 'g' }
+    ],
+    steps: [
+      'Stapel 3 sneetjes brood met daartussen de jonge kaas en achterham.',
+      'Bak de dubbele tosti in het tosti-ijzer tot de kaas helemaal gesmolten en heet is.',
+      'Serveer met een klodder mayonaise.'
+    ],
+    pregnancyTip: 'Door de achterham mee te roosteren in de hete tosti is deze volledig verhit en veilig.'
+  },
+  {
+    id: 'lunch-thuis-3',
+    name: 'Ciabatta Caprese Melt (Mozzarella, Tomaat & Pesto)',
+    title: 'Ciabatta Caprese Melt (Mozzarella, Tomaat & Pesto)',
+    category: 'Lunch Thuis',
+    prepTime: '10 min',
+    shiftTag: 'Thuis',
+    kcal: 650,
+    protein: 27,
+    carbs: 58,
+    fat: 34,
+    ingredients: [
+      { name: 'Afbak-ciabatta', amount: 1, unit: 'stuk' },
+      { name: 'Mozzarella', amount: 60, unit: 'g' },
+      { name: 'Groene pesto', amount: 20, unit: 'g' },
+      { name: 'Tomaat', amount: 1, unit: 'stuk' },
+      { name: 'Olijfolie', amount: 5, unit: 'ml' }
+    ],
+    steps: [
+      'Snijd de ciabatta open, besmeer met pesto en beleg met plakjes tomaat en mozzarella.',
+      'Bak 8 minuten in een voorverwarmde oven op 200°C tot de mozzarella bubbelt.'
+    ],
+    pregnancyTip: 'Mozzarella uit de oven is heerlijk romig en 100% zwanger-proof.'
+  },
+  // 4. AVONDETEN
+  {
+    id: 'avond-1',
+    name: 'Rijstbowl Kip, Broccoli, Kokosmelk & Cashewnoten',
+    title: 'Rijstbowl Kip, Broccoli, Kokosmelk & Cashewnoten',
+    category: 'Avondeten',
+    prepTime: '20 min',
+    shiftTag: 'Mealprep / Magnetron',
+    kcal: 730,
+    protein: 41,
+    carbs: 78,
+    fat: 28,
+    ingredients: [
+      { name: 'Witte of zilvervliesrijst (ongekookt)', amount: 85, unit: 'g' },
+      { name: 'Kipfilet', amount: 125, unit: 'g' },
+      { name: 'Broccoliroosjes', amount: 150, unit: 'g' },
+      { name: 'Kokosmelk (vol)', amount: 80, unit: 'ml' },
+      { name: 'Ongezouten cashewnoten', amount: 20, unit: 'g' },
+      { name: 'Kerriepoeder & olijfolie', amount: 10, unit: 'g' }
+    ],
+    steps: [
+      'Kook de rijst volgens de verpakking.',
+      'Bak de kipblokjes in olijfolie met kerriepoeder volledig gaar en wok de broccoliroosjes 5 minuten mee.',
+      'Blus af met kokosmelk, laat 3 minuten indikken en serveer met de rijst en cashewnoten.'
+    ],
+    pregnancyTip: 'Uitstekend geschikt om mee te nemen in een magnetronbakje voor een avonddienst.'
+  },
+  {
+    id: 'avond-2',
+    name: 'Chili con Carne met Rijst & Zure Room',
+    title: 'Chili con Carne met Rijst & Zure Room',
+    category: 'Avondeten',
+    prepTime: '20 min',
+    shiftTag: 'Mealprep / Magnetron',
+    kcal: 740,
+    protein: 40,
+    carbs: 82,
+    fat: 28,
+    ingredients: [
+      { name: 'Rundergehakt', amount: 120, unit: 'g' },
+      { name: 'Rijst (ongekookt)', amount: 80, unit: 'g' },
+      { name: 'Kidneybonen & mais (uit blik)', amount: 100, unit: 'g' },
+      { name: 'Tomatenblokjes', amount: 150, unit: 'g' },
+      { name: 'Zure room', amount: 30, unit: 'g' }
+    ],
+    steps: [
+      'Kook de rijst gaar.',
+      'Bak het rundergehakt rul en volledig bruin in een pan.',
+      'Voeg tomatenblokjes, kidneybonen, mais en chilipoeder toe en laat 8 minuten pruttelen.'
+    ],
+    pregnancyTip: 'Bak rundergehakt altijd volledig gaar.'
+  },
+  {
+    id: 'avond-3',
+    name: 'Volkoren Pasta Bolognese met Gesmolten Jonge Kaas',
+    title: 'Volkoren Pasta Bolognese met Gesmolten Jonge Kaas',
+    category: 'Avondeten',
+    prepTime: '20 min',
+    shiftTag: 'Mealprep / Magnetron',
+    kcal: 710,
+    protein: 41,
+    carbs: 72,
+    fat: 28,
+    ingredients: [
+      { name: 'Volkoren spaghetti (ongekookt)', amount: 85, unit: 'g' },
+      { name: 'Rundergehakt', amount: 115, unit: 'g' },
+      { name: 'Passata / tomatensaus', amount: 150, unit: 'g' },
+      { name: 'Geraspte jonge kaas', amount: 30, unit: 'g' },
+      { name: 'Italiaanse roerbakgroenten', amount: 125, unit: 'g' }
+    ],
+    steps: [
+      'Kook de pasta gaar.',
+      'Bak het gehakt helemaal gaar en voeg de roerbakgroenten en tomatensaus toe.',
+      'Schep de pasta door de saus en roer de geraspte jonge kaas erdoor zodat deze goed smelt.'
+    ],
+    pregnancyTip: 'Gebruik geraspte jonge kaas in plaats van rauwmelkse harde kazen.'
+  },
+  {
+    id: 'avond-4',
+    name: 'Gnocchi uit de Pan met Pesto, Mozzarella & Tomaat',
+    title: 'Gnocchi uit de Pan met Pesto, Mozzarella & Tomaat',
+    category: 'Avondeten',
+    prepTime: '12 min',
+    shiftTag: 'Snel klaar',
+    kcal: 700,
+    protein: 25,
+    carbs: 78,
+    fat: 32,
+    ingredients: [
+      { name: 'Gnocchi (koelvers)', amount: 225, unit: 'g' },
+      { name: 'Groene pesto', amount: 25, unit: 'g' },
+      { name: 'Mozzarella', amount: 65, unit: 'g' },
+      { name: 'Cherrytomaatjes', amount: 125, unit: 'g' },
+      { name: 'Olijfolie', amount: 10, unit: 'ml' }
+    ],
+    steps: [
+      'Bak de gnocchi in olijfolie in 6–8 minuten goudbruin en krokant.',
+      'Voeg de gehalveerde cherrytomaatjes toe en bak 2 minuten mee.',
+      'Zet het vuur laag, roer de pesto en stukjes mozzarella erdoor tot de mozzarella zacht smelt.'
+    ],
+    pregnancyTip: 'Klaar in 12 minuten na een lange dagdienst.'
+  },
+  // 5. TUSSENDOORTJES & BOOSTERS
+  {
+    id: 'snack-1',
+    name: 'Volle Kwark met Honing, Granola & Pecannoten',
+    title: 'Volle Kwark met Honing, Granola & Pecannoten',
+    category: 'Tussendoortje',
+    prepTime: '3 min',
+    shiftTag: 'Koud mee',
+    kcal: 360,
+    protein: 22,
+    carbs: 32,
+    fat: 16,
+    ingredients: [
+      { name: 'Volle kwark', amount: 200, unit: 'g' },
+      { name: 'Granola', amount: 25, unit: 'g' },
+      { name: 'Pecannoten', amount: 15, unit: 'g' },
+      { name: 'Honing', amount: 10, unit: 'g' }
+    ],
+    steps: [
+      'Schep de volle kwark in een schaaltje.',
+      'Top af met granola, pecannoten en een lepel honing.'
+    ],
+    pregnancyTip: 'Ideale avondsnack om zowel eiwitten als extra calorieën aan te vullen.'
+  },
+  {
+    id: 'snack-2',
+    name: 'Weight-Gainer Smoothie (Volle Melk, Banaan & Pindakaas)',
+    title: 'Weight-Gainer Smoothie (Volle Melk, Banaan & Pindakaas)',
+    category: 'Tussendoortje',
+    prepTime: '4 min',
+    shiftTag: 'Koud mee',
+    kcal: 440,
+    protein: 17,
+    carbs: 54,
+    fat: 17,
+    ingredients: [
+      { name: 'Volle melk', amount: 250, unit: 'ml' },
+      { name: 'Banaan', amount: 1, unit: 'stuk' },
+      { name: 'Pindakaas', amount: 20, unit: 'g' },
+      { name: 'Havermout', amount: 25, unit: 'g' }
+    ],
+    steps: [
+      'Doe alle ingrediënten in een blender en mix 30 seconden tot een gladde shake.',
+      'Drink direct op of neem mee in een shakebeker.'
+    ],
+    pregnancyTip: 'Vloeibare calorieën vullen minder zwaar als Sabine al vol zit.'
+  },
+  {
+    id: 'snack-3',
+    name: 'Beker Volle Chocolademelk met Cashewnoten',
+    title: 'Beker Volle Chocolademelk met Cashewnoten',
+    category: 'Tussendoortje',
+    prepTime: '2 min',
+    shiftTag: 'Koud mee',
+    kcal: 350,
+    protein: 12,
+    carbs: 34,
+    fat: 18,
+    ingredients: [
+      { name: 'Volle chocolademelk', amount: 250, unit: 'ml' },
+      { name: 'Ongezouten cashewnoten', amount: 25, unit: 'g' }
+    ],
+    steps: [
+      'Schenk een beker volle chocolademelk in (koud of warm).',
+      'Eet er een handje ongezouten cashewnoten bij.'
+    ],
+    pregnancyTip: 'De snelste manier om voor het slapengaan 350 kcal extra binnen te krijgen.'
   }
 ];
 
@@ -1311,6 +1652,51 @@ function SabineAppContent() {
     const customOnly = saved.filter((r) => !ALL_SEED_RECIPES.some((init) => init.id === r.id));
     return [...customOnly, ...merged];
   });
+
+  // Laad automatisch gedeelde recepten uit /recepten.json (zodat alle mobiele apparaten ze direct zien)
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/recepten.json')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (cancelled || !data) return;
+        const list = Array.isArray(data) ? data : data.recipes || [];
+        if (list.length === 0) return;
+        const normalized = list.map((r, idx) => {
+          const cleanTitle = (r.title || r.name || `Gedeeld recept ${idx + 1}`).trim();
+          return {
+            id: r.id || `shared-${idx}`,
+            name: cleanTitle,
+            title: cleanTitle,
+            category: r.category || 'Lunch To-Go',
+            prepTime: r.prepTime || '15 min',
+            shiftTag: r.shiftTag || 'Koud mee',
+            kcal: Number(r.kcal) || 550,
+            protein: Number(r.protein) || 25,
+            carbs: Number(r.carbs) || 60,
+            fat: Number(r.fat) || 20,
+            ingredients: Array.isArray(r.ingredients) ? r.ingredients : [],
+            steps: Array.isArray(r.steps) ? r.steps : [],
+            pregnancyTip:
+              r.pregnancyTip ||
+              '100% zwanger-proof: gebruik alleen gesmolten jonge kaas, feta of mozzarella.'
+          };
+        });
+        setBaseRecipes((prev) => {
+          const map = new Map(prev.map((item) => [item.id, item]));
+          normalized.forEach((item) => {
+            if (!map.has(item.id)) map.set(item.id, item);
+          });
+          return Array.from(map.values());
+        });
+      })
+      .catch(() => {
+        // Geen gedeeld /recepten.json bestand aanwezig; gebruik ingebouwde recepten
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Rooster & Boodschappen
   const [icalUrl, setIcalUrl] = useState(() => loadStorage('icalUrl', DEFAULT_ICAL_URL));
@@ -4247,8 +4633,8 @@ function BulkImportModal({ onClose, onImport }) {
           <div>
             <h3 className="font-bold text-base text-[#2D332F]">Bulk Recepten Importeren</h3>
             <p className="text-xs text-[#6E7570]">
-              Plak een volledige recepten-batch (bijv.{' '}
-              <code className="bg-[#FAF9F6] px-1 rounded">export const EXTRA_RECIPES_BATCH_2 = [...]</code>)
+              Upload <code className="bg-[#FAF9F6] px-1 rounded">sabine_400_recepten.json</code> of
+              plak hieronder een recepten-lijst.
             </p>
           </div>
           <button
@@ -4260,22 +4646,34 @@ function BulkImportModal({ onClose, onImport }) {
           </button>
         </div>
 
+        <label className="cursor-pointer py-2.5 px-3.5 rounded-2xl bg-[#5B7A67]/10 hover:bg-[#5B7A67]/20 border border-[#5B7A67]/30 text-xs font-bold text-[#5B7A67] flex items-center justify-center gap-2 transition">
+          <Upload className="w-4 h-4" /> Kies .json bestand (bijv. sabine_400_recepten.json)
+          <input
+            type="file"
+            accept=".json,.txt,.js"
+            className="hidden"
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              if (!file) return;
+              const reader = new FileReader();
+              reader.onload = (ev) => {
+                setRawCode(String(ev.target?.result || ''));
+                setErrorMsg('');
+              };
+              reader.readAsText(file);
+            }}
+          />
+        </label>
+
         <textarea
-          rows={10}
+          rows={8}
           value={rawCode}
-          onChange={(e) => {
-            setRawCode(e.target.value);
-            if (errorMsg) setErrorMsg('');
-          }}
-          placeholder={`Plak hier je receptencode, bijvoorbeeld:\n\nexport const EXTRA_RECIPES_BATCH_2 = [\n  {\n    id: "ontbijt-extra-6",\n    title: "...",\n    ...\n  }\n];`}
-          className="w-full p-3 rounded-2xl border border-[#EAE6DF] bg-[#FAF9F6] text-xs font-mono focus:outline-none focus:border-[#5B7A67]"
+          onChange={(e) => setRawCode(e.target.value)}
+          placeholder="Plak hier bijv. export const EXTRA_RECIPES_BATCH_2 = [ ... ]; of JSON..."
+          className="w-full p-3 rounded-2xl border border-[#EAE6DF] bg-[#FAF9F6] font-mono text-xs flex-1"
         />
 
-        {errorMsg && (
-          <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800">
-            {errorMsg}
-          </div>
-        )}
+        {errorMsg && <p className="text-xs text-rose-600 font-semibold">{errorMsg}</p>}
 
         <div className="flex items-center justify-between gap-2 pt-1">
           <span className="text-xs font-semibold text-[#5B7A67]">
