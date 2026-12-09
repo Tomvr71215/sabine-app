@@ -39,7 +39,7 @@ import {
 } from 'lucide-react';
 import { initializeApp, getApps } from 'firebase/app';
 import { getAuth, signInAnonymously, signInWithCustomToken } from 'firebase/auth';
-import { getFirestore, doc, setDoc, onSnapshot } from 'firebase/firestore';
+import { getFirestore, doc, getDoc, setDoc, onSnapshot } from 'firebase/firestore';
 
 // ==========================================
 // 1. STANDAARD DOELEN & CONSTANTS (SABINE: 50,4 -> 53,0 KG)
@@ -1894,7 +1894,10 @@ function SabineAppContent() {
   const [syncRoom, setSyncRoom] = useState(() => loadStorage('syncRoom', DEFAULT_SYNC_ROOM));
   const [cloudUser, setCloudUser] = useState(null);
   const [cloudStatus, setCloudStatus] = useState(cloudDb ? 'connecting' : 'local');
+  const [cloudErrorMsg, setCloudErrorMsg] = useState('');
+  const [lastSyncedAt, setLastSyncedAt] = useState(null);
   const isRemoteUpdateRef = useRef(false);
+  const hasInitialCloudPullRef = useRef(false);
   const lastPushedHashRef = useRef('');
 
   // Doelen & Logs
@@ -1996,7 +1999,11 @@ function SabineAppContent() {
 
   // Authenticatie voor Cloud-sync (indien beschikbaar)
   useEffect(() => {
-    if (!cloudAuth || !cloudDb) return;
+    if (!cloudAuth || !cloudDb) {
+      setCloudStatus('local');
+      setCloudErrorDetail('VITE_FIREBASE_CONFIG niet gevonden in deze build.');
+      return;
+    }
     let active = true;
     (async () => {
       try {
@@ -2009,9 +2016,13 @@ function SabineAppContent() {
         if (active && cred?.user) {
           setCloudUser(cred.user);
           setCloudStatus('connected');
+          setCloudErrorMsg('');
         }
-      } catch {
-        if (active) setCloudStatus('error');
+      } catch (err) {
+        if (active) {
+          setCloudStatus('error');
+          setCloudErrorMsg(err?.message || 'Inloggen bij Firebase mislukt');
+        }
       }
     })();
     return () => {
@@ -2019,56 +2030,79 @@ function SabineAppContent() {
     };
   }, []);
 
-  // Luister live naar wijzigingen op andere apparaten in dezelfde sync-code
+  const applyRemotePayload = (p) => {
+    if (!p) return;
+    isRemoteUpdateRef.current = true;
+    if (p.goals) setGoals(p.goals);
+    if (p.logsByDate) setLogsByDate(p.logsByDate);
+    if (p.weightLogs) setWeightLogs(p.weightLogs);
+    if (p.scheduleShifts) setScheduleShifts(p.scheduleShifts);
+    if (p.weekMealOverrides) setWeekMealOverrides(p.weekMealOverrides);
+    if (p.workoutPlan) setWorkoutPlan(p.workoutPlan);
+    if (p.nextWorkoutKey) setNextWorkoutKey(p.nextWorkoutKey);
+    if (p.workoutHistory) setWorkoutHistory(p.workoutHistory);
+    if (p.activeSetsByEx) setActiveSetsByEx(p.activeSetsByEx);
+    if (p.checkedGroceries) setCheckedGroceries(p.checkedGroceries);
+    if (p.groceryExtras) setGroceryExtras(p.groceryExtras);
+    if (Array.isArray(p.customRecipes) && p.customRecipes.length > 0) {
+      setBaseRecipes((prev) => {
+        const map = new Map(prev.map((r) => [r.id, r]));
+        p.customRecipes.forEach((cr) => map.set(cr.id, cr));
+        return Array.from(map.values());
+      });
+    }
+    setLastSyncedAt(new Date().toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
+    setTimeout(() => {
+      isRemoteUpdateRef.current = false;
+    }, 200);
+  };
+
+  // Luister live naar wijzigingen op andere apparaten in dezelfde sync-code (haal eerst veilig op met getDoc)
   useEffect(() => {
     if (!cloudDb || !cloudUser || !syncRoom.trim()) return;
+    hasInitialCloudPullRef.current = false;
     const cleanRoom = syncRoom.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '-');
     const docRef = doc(cloudDb, 'artifacts', appId, 'public', 'data', 'sabine_sync', cleanRoom);
 
-    const unsub = onSnapshot(
-      docRef,
-      (snap) => {
-        if (!snap.exists()) return;
-        const data = snap.data();
-        if (!data || !data.payload) return;
-        if (data.hash && data.hash === lastPushedHashRef.current) return;
-
-        isRemoteUpdateRef.current = true;
-        const p = data.payload;
-        if (p.goals) setGoals(p.goals);
-        if (p.logsByDate) setLogsByDate(p.logsByDate);
-        if (p.weightLogs) setWeightLogs(p.weightLogs);
-        if (p.scheduleShifts) setScheduleShifts(p.scheduleShifts);
-        if (p.weekMealOverrides) setWeekMealOverrides(p.weekMealOverrides);
-        if (p.workoutPlan) setWorkoutPlan(p.workoutPlan);
-        if (p.nextWorkoutKey) setNextWorkoutKey(p.nextWorkoutKey);
-        if (p.workoutHistory) setWorkoutHistory(p.workoutHistory);
-        if (p.activeSetsByEx) setActiveSetsByEx(p.activeSetsByEx);
-        if (p.checkedGroceries) setCheckedGroceries(p.checkedGroceries);
-        if (p.groceryExtras) setGroceryExtras(p.groceryExtras);
-        if (Array.isArray(p.customRecipes) && p.customRecipes.length > 0) {
-          setBaseRecipes((prev) => {
-            const map = new Map(prev.map((r) => [r.id, r]));
-            p.customRecipes.forEach((cr) => map.set(cr.id, cr));
-            return Array.from(map.values());
-          });
+    let unsub = () => {};
+    (async () => {
+      try {
+        const initialSnap = await getDoc(docRef);
+        if (initialSnap.exists() && initialSnap.data()?.payload) {
+          lastPushedHashRef.current = initialSnap.data().hash || '';
+          applyRemotePayload(initialSnap.data().payload);
         }
+        hasInitialCloudPullRef.current = true;
+        setCloudStatus('connected');
+        setCloudErrorMsg('');
 
-        setTimeout(() => {
-          isRemoteUpdateRef.current = false;
-        }, 150);
-      },
-      () => {
+        unsub = onSnapshot(
+          docRef,
+          (snap) => {
+            if (!snap.exists()) return;
+            const data = snap.data();
+            if (!data || !data.payload) return;
+            if (data.hash && data.hash === lastPushedHashRef.current) return;
+            lastPushedHashRef.current = data.hash || '';
+            applyRemotePayload(data.payload);
+          },
+          (err) => {
+            setCloudStatus('error');
+            setCloudErrorMsg(err?.message || 'Firestore leesfout (controleer Rules)');
+          }
+        );
+      } catch (err) {
+        hasInitialCloudPullRef.current = true;
         setCloudStatus('error');
+        setCloudErrorMsg(err?.message || 'Firestore verbinding mislukt');
       }
-    );
+    })();
 
     return () => unsub();
   }, [cloudUser, syncRoom]);
 
-  // Stuur lokale wijzigingen automatisch door naar andere apparaten
-  useEffect(() => {
-    if (!cloudDb || !cloudUser || !syncRoom.trim() || isRemoteUpdateRef.current) return;
+  const pushStateToCloudNow = async () => {
+    if (!cloudDb || !cloudUser || !syncRoom.trim()) return;
     const seedIds = new Set(ALL_SEED_RECIPES.map((r) => r.id));
     const customRecipes = baseRecipes.filter(
       (r) => !seedIds.has(r.id) && !String(r.id).startsWith('shared-')
@@ -2088,22 +2122,22 @@ function SabineAppContent() {
       customRecipes
     };
     const hash = JSON.stringify(payload);
-    if (hash === lastPushedHashRef.current) return;
+    const cleanRoom = syncRoom.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '-');
+    const docRef = doc(cloudDb, 'artifacts', appId, 'public', 'data', 'sabine_sync', cleanRoom);
+    lastPushedHashRef.current = hash;
+    await setDoc(docRef, { payload, hash, updatedAt: Date.now() }, { merge: true });
+    setLastSyncedAt(new Date().toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
+  };
 
+  // Stuur lokale wijzigingen automatisch door naar andere apparaten (pas na initial pull)
+  useEffect(() => {
+    if (!cloudDb || !cloudUser || !syncRoom.trim() || isRemoteUpdateRef.current || !hasInitialCloudPullRef.current) {
+      return;
+    }
     const timer = setTimeout(() => {
-      const cleanRoom = syncRoom.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '-');
-      const docRef = doc(cloudDb, 'artifacts', appId, 'public', 'data', 'sabine_sync', cleanRoom);
-      lastPushedHashRef.current = hash;
-      setDoc(
-        docRef,
-        {
-          payload,
-          hash,
-          updatedAt: Date.now()
-        },
-        { merge: true }
-      ).catch(() => {
+      pushStateToCloudNow().catch((err) => {
         setCloudStatus('error');
+        setCloudErrorMsg(err?.message || 'Firestore schrijffout (controleer Rules)');
       });
     }, 600);
 
@@ -2124,6 +2158,52 @@ function SabineAppContent() {
     groceryExtras,
     baseRecipes
   ]);
+
+  const handleForceSyncNow = async () => {
+    if (!cloudDb || !cloudUser) {
+      notify('Cloud-verbinding is nog niet actief.');
+      return;
+    }
+    const cleanRoom = syncRoom.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '-');
+    const docRef = doc(cloudDb, 'artifacts', appId, 'public', 'data', 'sabine_sync', cleanRoom);
+    const seedIds = new Set(ALL_SEED_RECIPES.map((r) => r.id));
+    const customRecipes = baseRecipes.filter(
+      (r) => !seedIds.has(r.id) && !String(r.id).startsWith('shared-')
+    );
+    const payload = {
+      goals,
+      logsByDate,
+      weightLogs,
+      scheduleShifts,
+      weekMealOverrides,
+      workoutPlan,
+      nextWorkoutKey,
+      workoutHistory,
+      activeSetsByEx,
+      checkedGroceries,
+      groceryExtras,
+      customRecipes
+    };
+    const hash = JSON.stringify(payload);
+    try {
+      lastPushedHashRef.current = hash;
+      await setDoc(docRef, { payload, hash, updatedAt: Date.now() }, { merge: true });
+      setCloudStatus('connected');
+      setCloudErrorDetail('');
+      setLastSyncedAt(
+        new Date().toLocaleTimeString('nl-NL', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        })
+      );
+      notify('Gegevens direct gesynchroniseerd met de cloud!');
+    } catch (err) {
+      setCloudStatus('error');
+      setCloudErrorDetail(err?.message || 'Synchronisatie mislukt');
+      notify('Sync mislukt — bekijk de melding onder Voortgang.');
+    }
+  };
 
   // Modals & Filters
   const [selectedPortions, setSelectedPortions] = useState({});
@@ -3496,6 +3576,17 @@ function SabineAppContent() {
             syncRoom={syncRoom}
             setSyncRoom={setSyncRoom}
             cloudStatus={cloudStatus}
+            cloudErrorMsg={cloudErrorMsg}
+            lastSyncedAt={lastSyncedAt}
+            onManualSync={async () => {
+              try {
+                await pushStateToCloudNow();
+                notify('Nu gesynchroniseerd met de cloud!');
+              } catch (err) {
+                setCloudStatus('error');
+                setCloudErrorMsg(err?.message || 'Sync mislukt');
+              }
+            }}
           />
         )}
       </main>
@@ -4172,7 +4263,10 @@ function ProgressTab({
   onImport,
   syncRoom,
   setSyncRoom,
-  cloudStatus
+  cloudStatus,
+  cloudErrorMsg,
+  lastSyncedAt,
+  onManualSync
 }) {
   const [newWeight, setNewWeight] = useState('');
   const [roomInput, setRoomInput] = useState(syncRoom || DEFAULT_SYNC_ROOM);
@@ -4287,14 +4381,26 @@ function ProgressTab({
             className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
               cloudStatus === 'connected'
                 ? 'bg-emerald-100 text-emerald-800'
+                : cloudStatus === 'connecting'
+                ? 'bg-blue-100 text-blue-800'
                 : 'bg-amber-100 text-amber-800'
             }`}
           >
-            {cloudStatus === 'connected' ? 'Live Cloud Actief' : 'Lokaal + Backup'}
+            {cloudStatus === 'connected'
+              ? 'Live Cloud Actief'
+              : cloudStatus === 'connecting'
+              ? 'Verbinden...'
+              : 'Lokaal + Backup'}
           </span>
         </div>
 
-        {cloudStatus === 'connected' ? (
+        {cloudErrorMsg && (
+          <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800">
+            <strong>Firebase melding:</strong> {cloudErrorMsg}
+          </div>
+        )}
+
+        {cloudStatus === 'connected' || cloudStatus === 'error' ? (
           <div className="space-y-2">
             <p className="text-xs text-[#6E7570]">
               Vul op beide apparaten dezelfde persoonlijke sync-code in. Gewicht, maaltijdlogs,
@@ -4319,7 +4425,19 @@ function ProgressTab({
               >
                 Koppel
               </button>
+              <button
+                type="button"
+                onClick={onManualSync}
+                className="px-3 py-2 rounded-xl bg-[#FAF9F6] border border-[#EAE6DF] text-xs font-bold text-[#2D332F] flex items-center gap-1"
+              >
+                <RefreshCw className="w-3.5 h-3.5" /> Sync nu
+              </button>
             </div>
+            {lastSyncedAt && (
+              <p className="text-[11px] text-[#5B7A67] font-semibold">
+                Laatst gesynchroniseerd om {lastSyncedAt}
+              </p>
+            )}
           </div>
         ) : (
           <p className="text-xs text-[#6E7570]">
