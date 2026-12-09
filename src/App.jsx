@@ -1267,6 +1267,74 @@ export const EXTRA_RECIPES_BATCH_1 = [
 
 const ALL_SEED_RECIPES = [...INITIAL_RECIPES, ...EXTRA_RECIPES_BATCH_1];
 
+const CATEGORY_ORDER = [
+  'Ontbijt',
+  'Lunch To-Go',
+  'Lunch Thuis',
+  'Avondeten',
+  'Tussendoortje'
+];
+
+// Uniforme standaardisatie & ordening voor zowel de 400 statische recepten als alle nieuwe/verbouwde recepten
+function normalizeRecipeRecord(r, fallbackIdx = 0) {
+  const cleanTitle = (r.title || r.name || `Recept ${fallbackIdx + 1}`)
+    .trim()
+    .replace(/\s+/g, ' ');
+  const validCat = CATEGORY_ORDER.includes(r.category) ? r.category : 'Lunch To-Go';
+  const defaultShiftByCat = {
+    Ontbijt: 'Koud mee',
+    'Lunch To-Go': 'Koud mee',
+    'Lunch Thuis': 'Thuis',
+    Avondeten: 'Mealprep / Magnetron',
+    Tussendoortje: 'Koud mee'
+  };
+
+  return {
+    id: r.id || `rec-${Date.now()}-${fallbackIdx}`,
+    name: cleanTitle,
+    title: cleanTitle,
+    category: validCat,
+    prepTime: (r.prepTime || '15 min').trim(),
+    shiftTag: (r.shiftTag || defaultShiftByCat[validCat] || 'Koud mee').trim(),
+    kcal: Math.round(Number(r.kcal) || 550),
+    protein: Math.round(Number(r.protein) || 25),
+    carbs: Math.round(Number(r.carbs) || 60),
+    fat: Math.round(Number(r.fat) || 20),
+    ingredients: Array.isArray(r.ingredients)
+      ? r.ingredients
+          .filter((ing) => ing && String(ing.name || '').trim())
+          .map((ing) => ({
+            name: String(ing.name).trim(),
+            amount: Number(ing.amount) || 1,
+            unit: String(ing.unit || 'stuk').trim()
+          }))
+      : [],
+    steps: Array.isArray(r.steps)
+      ? r.steps.map((s) => String(s).trim()).filter(Boolean)
+      : [],
+    pregnancyTip: (
+      r.pregnancyTip ||
+      '100% zwanger-proof: gebruik alleen gesmolten jonge kaas, gepasteuriseerde feta of mozzarella.'
+    ).trim()
+  };
+}
+
+function sortRecipesUniformly(list) {
+  const isCustomId = (id) =>
+    /^(custom-|url-|ai-|builder-|new-|bulk-)/.test(String(id || ''));
+
+  return [...list].sort((a, b) => {
+    const aCustom = isCustomId(a.id) ? 0 : 1;
+    const bCustom = isCustomId(b.id) ? 0 : 1;
+    if (aCustom !== bCustom) return aCustom - bCustom;
+
+    const catDiff = CATEGORY_ORDER.indexOf(a.category) - CATEGORY_ORDER.indexOf(b.category);
+    if (catDiff !== 0) return catDiff;
+
+    return (a.name || '').localeCompare(b.name || '', 'nl');
+  });
+}
+
 // Slimme parser om elke "export const EXTRA_RECIPES_BATCH_X = [ ... ];" of JSON array in te lezen
 function parseBulkRecipesInput(rawText) {
   const trimmed = (rawText || '').trim();
@@ -1297,26 +1365,9 @@ function parseBulkRecipesInput(rawText) {
     throw new Error('De geplakte lijst bevat geen recepten.');
   }
 
-  return parsed.map((r, idx) => {
-    const cleanTitle = (r.title || r.name || `Geïmporteerd recept ${idx + 1}`).trim();
-    return {
-      id: r.id || `bulk-${Date.now()}-${idx}`,
-      name: cleanTitle,
-      title: cleanTitle,
-      category: r.category || 'Lunch To-Go',
-      prepTime: r.prepTime || '15 min',
-      shiftTag: r.shiftTag || 'Koud mee',
-      kcal: Number(r.kcal) || 550,
-      protein: Number(r.protein) || 25,
-      carbs: Number(r.carbs) || 60,
-      fat: Number(r.fat) || 20,
-      ingredients: Array.isArray(r.ingredients) ? r.ingredients : [],
-      steps: Array.isArray(r.steps) ? r.steps : [],
-      pregnancyTip:
-        r.pregnancyTip ||
-        '100% zwanger-proof: gebruik alleen gesmolten jonge kaas, feta of mozzarella.'
-    };
-  });
+  return parsed.map((r, idx) =>
+    normalizeRecipeRecord({ ...r, id: r.id || `bulk-${Date.now()}-${idx}` }, idx)
+  );
 }
 
 // ==========================================
@@ -1469,7 +1520,7 @@ function adaptTextOrRecipeToSabineStandard(rawTitle, rawIngredients = [], rawSte
     tips.push(`Bron: ${sourceUrl}`);
   }
 
-  return {
+  return normalizeRecipeRecord({
     id: `url-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
     name: cleanTitle,
     title: cleanTitle,
@@ -1480,7 +1531,7 @@ function adaptTextOrRecipeToSabineStandard(rawTitle, rawIngredients = [], rawSte
     ingredients: structuredIngredients,
     steps: cleanSteps,
     pregnancyTip: tips.join(' ')
-  };
+  });
 }
 
 async function importAndConvertRecipeUrl(urlInput, extraPastedText = '') {
@@ -1909,56 +1960,68 @@ function SabineAppContent() {
   const [goals, setGoals] = useState(() => loadStorage('goals', DEFAULT_GOALS));
   const [logsByDate, setLogsByDate] = useState(() => loadStorage('logsByDate', {}));
 
-  // Recepten (merge standaard 61 recepten met eventuele eigen/bewerkte/bulk-geïmporteerde recepten)
+  // Bijgehouden lijst van verwijderde recept-ID's (zodat ook 400 statische recepten verwijderd kunnen worden & gesynced blijven)
+  const [deletedRecipeIds, setDeletedRecipeIds] = useState(() =>
+    loadStorage('deletedRecipeIds', [])
+  );
+
+  // Recepten (merge standaard recepten met eventuele eigen/bewerkte/bulk-geïmporteerde recepten en orden uniform)
   const [baseRecipes, setBaseRecipes] = useState(() => {
     const saved = loadStorage('recipes', null);
-    if (!saved || !Array.isArray(saved) || saved.length === 0) return ALL_SEED_RECIPES;
-    const savedMap = new Map(saved.map((r) => [r.id, r]));
-    const merged = ALL_SEED_RECIPES.map((init) => savedMap.get(init.id) || init);
-    const customOnly = saved.filter((r) => !ALL_SEED_RECIPES.some((init) => init.id === r.id));
-    return [...customOnly, ...merged];
+    const delSet = new Set(loadStorage('deletedRecipeIds', []));
+    const normalizedSeed = ALL_SEED_RECIPES.map((r, i) => normalizeRecipeRecord(r, i));
+    if (!saved || !Array.isArray(saved) || saved.length === 0) {
+      return sortRecipesUniformly(normalizedSeed.filter((r) => !delSet.has(r.id)));
+    }
+    const savedMap = new Map(
+      saved.map((r, i) => {
+        const norm = normalizeRecipeRecord(r, i);
+        return [norm.id, norm];
+      })
+    );
+    normalizedSeed.forEach((item) => {
+      if (!savedMap.has(item.id) && !delSet.has(item.id)) {
+        savedMap.set(item.id, item);
+      }
+    });
+    return sortRecipesUniformly(
+      Array.from(savedMap.values()).filter((r) => !delSet.has(r.id))
+    );
   });
 
-  // Laad automatisch gedeelde recepten uit /recepten.json (zodat alle mobiele apparaten ze direct zien)
+  // Laad automatisch gedeelde recepten uit /recepten.json of /sabine_400_recepten.json en orden volgens dezelfde standaard
   useEffect(() => {
     let cancelled = false;
-    fetch('/recepten.json')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (cancelled || !data) return;
-        const list = Array.isArray(data) ? data : data.recipes || [];
-        if (list.length === 0) return;
-        const normalized = list.map((r, idx) => {
-          const cleanTitle = (r.title || r.name || `Gedeeld recept ${idx + 1}`).trim();
-          return {
-            id: r.id || `shared-${idx}`,
-            name: cleanTitle,
-            title: cleanTitle,
-            category: r.category || 'Lunch To-Go',
-            prepTime: r.prepTime || '15 min',
-            shiftTag: r.shiftTag || 'Koud mee',
-            kcal: Number(r.kcal) || 550,
-            protein: Number(r.protein) || 25,
-            carbs: Number(r.carbs) || 60,
-            fat: Number(r.fat) || 20,
-            ingredients: Array.isArray(r.ingredients) ? r.ingredients : [],
-            steps: Array.isArray(r.steps) ? r.steps : [],
-            pregnancyTip:
-              r.pregnancyTip ||
-              '100% zwanger-proof: gebruik alleen gesmolten jonge kaas, feta of mozzarella.'
-          };
-        });
-        setBaseRecipes((prev) => {
-          const map = new Map(prev.map((item) => [item.id, item]));
-          normalized.forEach((item) => {
-            if (!map.has(item.id)) map.set(item.id, item);
+    (async () => {
+      const candidateFiles = ['/recepten.json', '/sabine_400_recepten.json'];
+      for (const fileUrl of candidateFiles) {
+        try {
+          const res = await fetch(fileUrl);
+          if (!res.ok) continue;
+          const data = await res.json();
+          const list = Array.isArray(data) ? data : data?.recipes || [];
+          if (list.length === 0 || cancelled) continue;
+
+          const delSet = new Set(loadStorage('deletedRecipeIds', []));
+          const normalized = list
+            .map((r, idx) =>
+              normalizeRecipeRecord({ ...r, id: r.id || `shared-${idx}` }, idx)
+            )
+            .filter((r) => !delSet.has(r.id));
+
+          setBaseRecipes((prev) => {
+            const map = new Map(prev.map((item) => [item.id, normalizeRecipeRecord(item)]));
+            normalized.forEach((item) => {
+              if (!map.has(item.id)) map.set(item.id, item);
+            });
+            return sortRecipesUniformly(Array.from(map.values()));
           });
-          return Array.from(map.values());
-        });
-      })
-      .catch(() => {
-        // Geen gedeeld /recepten.json bestand aanwezig; gebruik ingebouwde recepten
-      });
+          break;
+        } catch {
+          // Probeer volgend bestand
+        }
+      }
+    })();
     return () => {
       cancelled = true;
     };
@@ -2049,11 +2112,23 @@ function SabineAppContent() {
     if (p.activeSetsByEx) setActiveSetsByEx(p.activeSetsByEx);
     if (p.checkedGroceries) setCheckedGroceries(p.checkedGroceries);
     if (p.groceryExtras) setGroceryExtras(p.groceryExtras);
-    if (Array.isArray(p.customRecipes) && p.customRecipes.length > 0) {
+    const remoteDeleted = Array.isArray(p.deletedRecipeIds) ? p.deletedRecipeIds : [];
+    if (Array.isArray(p.deletedRecipeIds)) {
+      setDeletedRecipeIds(remoteDeleted);
+    }
+    if (Array.isArray(p.customRecipes) || remoteDeleted.length > 0) {
+      const delSet = new Set(remoteDeleted);
       setBaseRecipes((prev) => {
-        const map = new Map(prev.map((r) => [r.id, r]));
-        p.customRecipes.forEach((cr) => map.set(cr.id, cr));
-        return Array.from(map.values());
+        const map = new Map(
+          prev
+            .filter((r) => !delSet.has(r.id))
+            .map((r) => [r.id, normalizeRecipeRecord(r)])
+        );
+        (p.customRecipes || []).forEach((cr, idx) => {
+          const norm = normalizeRecipeRecord(cr, idx);
+          if (!delSet.has(norm.id)) map.set(norm.id, norm);
+        });
+        return sortRecipesUniformly(Array.from(map.values()));
       });
     }
     setLastSyncedAt(
@@ -2130,7 +2205,8 @@ function SabineAppContent() {
       activeSetsByEx,
       checkedGroceries,
       groceryExtras,
-      customRecipes
+      customRecipes,
+      deletedRecipeIds
     };
     const hash = JSON.stringify(payload);
     const cleanRoom = syncRoom.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '-');
@@ -2181,7 +2257,8 @@ function SabineAppContent() {
     activeSetsByEx,
     checkedGroceries,
     groceryExtras,
-    baseRecipes
+    baseRecipes,
+    deletedRecipeIds
   ]);
 
   // Modals & Filters
@@ -2203,6 +2280,7 @@ function SabineAppContent() {
   useEffect(() => saveStorage('goals', goals), [goals]);
   useEffect(() => saveStorage('logsByDate', logsByDate), [logsByDate]);
   useEffect(() => saveStorage('recipes', baseRecipes), [baseRecipes]);
+  useEffect(() => saveStorage('deletedRecipeIds', deletedRecipeIds), [deletedRecipeIds]);
   useEffect(() => saveStorage('icalUrl', icalUrl), [icalUrl]);
   useEffect(() => saveStorage('shifts', scheduleShifts), [scheduleShifts]);
   useEffect(() => saveStorage('mealOverrides', weekMealOverrides), [weekMealOverrides]);
@@ -2289,32 +2367,45 @@ function SabineAppContent() {
     notify(`${copied.length} maaltijden van gisteren gekopieerd!`);
   };
 
-  // Recept opslaan of aanpassen
+  // Recept opslaan of aanpassen (altijd volgens dezelfde uniforme standaard en ordening)
   const handleSaveRecipe = (recipeObj, asNewCopy = false) => {
-    const normalized = {
-      ...recipeObj,
-      name: recipeObj.name || recipeObj.title,
-      title: recipeObj.title || recipeObj.name
-    };
+    const normalized = normalizeRecipeRecord(recipeObj);
     setBaseRecipes((prev) => {
       if (asNewCopy || !prev.some((r) => r.id === normalized.id)) {
         const fresh = { ...normalized, id: `custom-${Date.now()}` };
-        return [fresh, ...prev];
+        return sortRecipesUniformly([fresh, ...prev]);
       }
-      return prev.map((r) => (r.id === normalized.id ? normalized : r));
+      return sortRecipesUniformly(
+        prev.map((r) => (r.id === normalized.id ? normalized : r))
+      );
     });
     setEditingRecipe(null);
     setDetailRecipe(null);
     notify(asNewCopy ? 'Nieuwe variant opgeslagen in kookboek!' : 'Recept opgeslagen!');
   };
 
-  // Bulk recepten toevoegen (plak JS/JSON batch)
+  // Recept verwijderen uit kookboek (én onthouden in deletedRecipeIds voor sync & statische lijst)
+  const handleDeleteRecipe = (recipeToDelete) => {
+    if (!recipeToDelete?.id) return;
+    const targetId = recipeToDelete.id;
+    const targetName = recipeToDelete.name || recipeToDelete.title || 'Recept';
+    setBaseRecipes((prev) => prev.filter((r) => r.id !== targetId));
+    setDeletedRecipeIds((prev) => (prev.includes(targetId) ? prev : [...prev, targetId]));
+    setDetailRecipe((prev) => (prev?.id === targetId ? null : prev));
+    setEditingRecipe((prev) => (prev?.id === targetId ? null : prev));
+    notify(`"${targetName}" verwijderd uit het kookboek.`);
+  };
+
+  // Bulk recepten toevoegen (plak JS/JSON batch of link-import) — alle recepten uniform geordend
   const handleBulkImportRecipes = (incomingList) => {
     let addedCount = 0;
     let updatedCount = 0;
+    const incomingIds = new Set(incomingList.map((i) => i.id));
+    setDeletedRecipeIds((prev) => prev.filter((id) => !incomingIds.has(id)));
     setBaseRecipes((prev) => {
       const next = [...prev];
-      incomingList.forEach((item) => {
+      incomingList.forEach((rawItem, idx) => {
+        const item = normalizeRecipeRecord(rawItem, idx);
         const existingIdx = next.findIndex(
           (r) =>
             r.id === item.id ||
@@ -2328,7 +2419,7 @@ function SabineAppContent() {
           addedCount += 1;
         }
       });
-      return next;
+      return sortRecipesUniformly(next);
     });
     setShowBulkImportModal(false);
     notify(
@@ -3218,7 +3309,7 @@ function SabineAppContent() {
                   Zwanger-Proof Kookboek ({allMeals.length})
                 </h2>
                 <p className="text-xs text-[#6E7570]">
-                  Importeer recepten via HTTPS-link, bewerk of voeg een recepten-batch toe.
+                  Alle {allMeals.length} recepten zijn uniform geordend op maaltijdtype &amp; titel.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-1.5 shrink-0">
@@ -3291,60 +3382,81 @@ function SabineAppContent() {
             </div>
 
             <div className="space-y-3">
-              {filteredCookbookMeals.map((meal) => (
-                <div
-                  key={meal.id}
-                  className="bg-white rounded-2xl p-4 border border-[#EAE6DF] shadow-xs space-y-2.5"
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <div className="flex flex-wrap items-center gap-1.5 mb-1">
-                        <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#F2EFE9] text-[#6E7570]">
-                          {meal.category}
-                        </span>
-                        {meal.shiftTag && (
-                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#5B7A67]/10 text-[#5B7A67]">
-                            {meal.shiftTag}
+              {filteredCookbookMeals.map((meal) => {
+                const isCustom = /^(custom-|url-|ai-|builder-|new-|bulk-)/.test(
+                  String(meal.id || '')
+                );
+                return (
+                  <div
+                    key={meal.id}
+                    className="bg-white rounded-2xl p-4 border border-[#EAE6DF] shadow-xs space-y-2.5"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <div className="flex flex-wrap items-center gap-1.5 mb-1">
+                          <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#F2EFE9] text-[#6E7570]">
+                            {meal.category}
                           </span>
-                        )}
-                        <span className="text-[11px] text-[#6E7570] flex items-center gap-1">
-                          <Clock className="w-3 h-3" /> {meal.prepTime}
-                        </span>
+                          {meal.shiftTag && (
+                            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#5B7A67]/10 text-[#5B7A67]">
+                              {meal.shiftTag}
+                            </span>
+                          )}
+                          {isCustom && (
+                            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#C87D55]/15 text-[#A86239]">
+                              Eigen / Verbouwd
+                            </span>
+                          )}
+                          <span className="text-[11px] text-[#6E7570] flex items-center gap-1">
+                            <Clock className="w-3 h-3" /> {meal.prepTime}
+                          </span>
+                        </div>
+                        <h3 className="font-bold text-sm text-[#2D332F]">{meal.name}</h3>
                       </div>
-                      <h3 className="font-bold text-sm text-[#2D332F]">{meal.name}</h3>
+                      <span className="px-2.5 py-1 rounded-xl bg-[#FAF9F6] border border-[#EAE6DF] text-xs font-extrabold text-[#5B7A67] shrink-0">
+                        {meal.kcal} kcal
+                      </span>
                     </div>
-                    <span className="px-2.5 py-1 rounded-xl bg-[#FAF9F6] border border-[#EAE6DF] text-xs font-extrabold text-[#5B7A67] shrink-0">
-                      {meal.kcal} kcal
-                    </span>
-                  </div>
 
-                  <p className="text-xs text-[#6E7570]">
-                    <strong>{meal.protein}g</strong> eiwit • <strong>{meal.carbs}g</strong> koolh. •{' '}
-                    <strong>{meal.fat}g</strong> vet
-                  </p>
+                    <p className="text-xs text-[#6E7570]">
+                      <strong>{meal.protein}g</strong> eiwit • <strong>{meal.carbs}g</strong> koolh. •{' '}
+                      <strong>{meal.fat}g</strong> vet
+                    </p>
 
-                  <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#F2EFE9]">
-                    <button
-                      onClick={() => setEditingRecipe(meal)}
-                      className="px-2.5 py-1.5 rounded-xl bg-[#FAF9F6] border border-[#EAE6DF] text-xs font-semibold text-[#2D332F] flex items-center gap-1"
-                    >
-                      <Edit3 className="w-3.5 h-3.5" /> Bewerk
-                    </button>
-                    <button
-                      onClick={() => setDetailRecipe(meal)}
-                      className="px-3 py-1.5 rounded-xl bg-[#FAF9F6] border border-[#EAE6DF] text-xs font-bold text-[#5B7A67] flex items-center gap-1"
-                    >
-                      <BookOpen className="w-3.5 h-3.5" /> Recept
-                    </button>
-                    <button
-                      onClick={() => handleAddMeal(meal, 1)}
-                      className="px-3 py-1.5 rounded-xl bg-[#5B7A67] text-white text-xs font-bold flex items-center gap-1"
-                    >
-                      <Plus className="w-3.5 h-3.5" /> Log
-                    </button>
+                    <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#F2EFE9]">
+                      <button
+                        onClick={() => handleDeleteRecipe(meal)}
+                        className="p-2 rounded-xl bg-[#FAF9F6] border border-[#EAE6DF] text-[#6E7570] hover:text-rose-600 hover:border-rose-200 transition"
+                        title="Verwijder recept"
+                        aria-label="Verwijder recept"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+
+                      <div className="flex items-center gap-2">
+                        <button
+                          onClick={() => setEditingRecipe(meal)}
+                          className="px-2.5 py-1.5 rounded-xl bg-[#FAF9F6] border border-[#EAE6DF] text-xs font-semibold text-[#2D332F] flex items-center gap-1"
+                        >
+                          <Edit3 className="w-3.5 h-3.5" /> Bewerk
+                        </button>
+                        <button
+                          onClick={() => setDetailRecipe(meal)}
+                          className="px-3 py-1.5 rounded-xl bg-[#FAF9F6] border border-[#EAE6DF] text-xs font-bold text-[#5B7A67] flex items-center gap-1"
+                        >
+                          <BookOpen className="w-3.5 h-3.5" /> Recept
+                        </button>
+                        <button
+                          onClick={() => handleAddMeal(meal, 1)}
+                          className="px-3 py-1.5 rounded-xl bg-[#5B7A67] text-white text-xs font-bold flex items-center gap-1"
+                        >
+                          <Plus className="w-3.5 h-3.5" /> Log
+                        </button>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         )}
@@ -3616,6 +3728,7 @@ function SabineAppContent() {
             setDetailRecipe(null);
             setEditingRecipe(r);
           }}
+          onDelete={(r) => handleDeleteRecipe(r)}
         />
       )}
 
@@ -3624,6 +3737,11 @@ function SabineAppContent() {
           recipe={editingRecipe}
           onClose={() => setEditingRecipe(null)}
           onSave={handleSaveRecipe}
+          onDelete={
+            baseRecipes.some((r) => r.id === editingRecipe.id)
+              ? () => handleDeleteRecipe(editingRecipe)
+              : null
+          }
         />
       )}
 
@@ -4606,7 +4724,7 @@ function GoalsTwoWayForm({ goals, setGoals, notify }) {
 }
 
 // Recept Detail Modal
-function RecipeDetailModal({ recipe, onClose, onLog, onEdit }) {
+function RecipeDetailModal({ recipe, onClose, onLog, onEdit, onDelete }) {
   return (
     <div className="fixed inset-0 z-50 bg-black/40 flex items-end sm:items-center justify-center p-4">
       <div className="bg-white w-full max-w-lg rounded-3xl p-5 max-h-[88vh] overflow-y-auto space-y-4">
@@ -4691,17 +4809,26 @@ function RecipeDetailModal({ recipe, onClose, onLog, onEdit }) {
         </div>
 
         <div className="flex gap-2 pt-2">
+          {onDelete && (
+            <button
+              onClick={() => onDelete(recipe)}
+              className="py-2.5 px-3 rounded-xl border border-rose-200 bg-rose-50 text-xs font-bold text-rose-700 flex items-center gap-1"
+              title="Verwijder recept"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+            </button>
+          )}
           <button
             onClick={() => onEdit(recipe)}
             className="py-2.5 px-4 rounded-xl border border-[#EAE6DF] text-xs font-bold text-[#2D332F] flex items-center gap-1.5"
           >
-            <Edit3 className="w-3.5 h-3.5" /> Bewerk recept
+            <Edit3 className="w-3.5 h-3.5" /> Bewerk
           </button>
           <button
             onClick={() => onLog(recipe)}
             className="flex-1 py-2.5 px-4 rounded-xl bg-[#5B7A67] text-white text-xs font-bold flex items-center justify-center gap-1.5"
           >
-            <Plus className="w-4 h-4" /> Log voor vandaag
+            <Plus className="w-4 h-4" /> Log vandaag
           </button>
         </div>
       </div>
@@ -4710,7 +4837,7 @@ function RecipeDetailModal({ recipe, onClose, onLog, onEdit }) {
 }
 
 // Recept Bewerker Modal (inclusief 1-klik vervangers zoals Walnoten -> Pecannoten)
-function RecipeEditorModal({ recipe, onClose, onSave }) {
+function RecipeEditorModal({ recipe, onClose, onSave, onDelete }) {
   const [name, setName] = useState(recipe.name || recipe.title || '');
   const [category, setCategory] = useState(recipe.category || 'Lunch To-Go');
   const [prepTime, setPrepTime] = useState(recipe.prepTime || '15 min');
@@ -4941,6 +5068,16 @@ function RecipeEditorModal({ recipe, onClose, onSave }) {
         </div>
 
         <div className="flex gap-2 pt-2">
+          {onDelete && (
+            <button
+              type="button"
+              onClick={onDelete}
+              className="py-2.5 px-3 rounded-xl border border-rose-200 bg-rose-50 text-xs font-bold text-rose-700 flex items-center gap-1"
+              title="Verwijder recept"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+            </button>
+          )}
           <button
             type="button"
             onClick={() => onSave(buildPayload(), true)}
