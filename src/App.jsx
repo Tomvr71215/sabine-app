@@ -1748,21 +1748,10 @@ let cloudDb = null;
 let cloudAuth = null;
 const appId = typeof __app_id !== 'undefined' ? __app_id : 'sabine-app-netlify';
 
-const FALLBACK_FIREBASE_CONFIG = {
-  apiKey: 'AIzaSyBCyk2yZeCcKYg12MQ_8fnWkz1sTI5ehPA',
-  authDomain: 'sabine-app-bcea3.firebaseapp.com',
-  projectId: 'sabine-app-bcea3',
-  storageBucket: 'sabine-app-bcea3.firebasestorage.app',
-  messagingSenderId: '347956999488',
-  appId: '1:347956999488:web:4151dce8efe8705faa76a5',
-  measurementId: 'G-Y9LRWP40ZJ'
-};
-
 try {
   const rawConfig =
     (typeof __firebase_config !== 'undefined' && __firebase_config) ||
-    import.meta.env.VITE_FIREBASE_CONFIG ||
-    FALLBACK_FIREBASE_CONFIG;
+    import.meta.env.VITE_FIREBASE_CONFIG;
   if (rawConfig) {
     const cfg = typeof rawConfig === 'string' ? JSON.parse(rawConfig) : rawConfig;
     const fbApp = getApps().length ? getApps()[0] : initializeApp(cfg);
