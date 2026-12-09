@@ -63,6 +63,9 @@ const BAND_OPTIONS = [
   'Groene band (zwaar)'
 ];
 
+const STORAGE_PREFIX = 'sabine_weightgain_v2_';
+const DEFAULT_SYNC_ROOM = 'sabine-umc-2026';
+
 const DEFAULT_ICAL_URL =
   'https://umcutrecht.rooster.nl:443/InPlanningService/ICalService?key=psi10kejtabxgkanytm90uipqwa7unhk';
 
@@ -1740,18 +1743,18 @@ const INITIAL_WORKOUT_PLAN = {
 
 // ==========================================
 // 5. HELPERS & STORAGE
-// ==========================================
-const STORAGE_PREFIX = 'sabine_app_v6_';
-const DEFAULT_SYNC_ROOM = 'sabine-umc-2026';
-
-// Initialiseer cloud-koppeling indien omgeving beschikbaar is
+// Initialiseer cloud-koppeling indien omgeving of Netlify env-variabele beschikbaar is
 let cloudDb = null;
 let cloudAuth = null;
-const appId = typeof __app_id !== 'undefined' ? __app_id : 'sabine-app-default';
+const appId = typeof __app_id !== 'undefined' ? __app_id : 'sabine-app-netlify';
 
 try {
-  if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-    const cfg = JSON.parse(__firebase_config);
+  const rawConfig =
+    (typeof __firebase_config !== 'undefined' && __firebase_config) ||
+    import.meta.env.VITE_FIREBASE_CONFIG ||
+    '';
+  if (rawConfig) {
+    const cfg = typeof rawConfig === 'string' ? JSON.parse(rawConfig) : rawConfig;
     const fbApp = getApps().length ? getApps()[0] : initializeApp(cfg);
     cloudDb = getFirestore(fbApp);
     cloudAuth = getAuth(fbApp);
@@ -2044,6 +2047,13 @@ function SabineAppContent() {
         if (p.activeSetsByEx) setActiveSetsByEx(p.activeSetsByEx);
         if (p.checkedGroceries) setCheckedGroceries(p.checkedGroceries);
         if (p.groceryExtras) setGroceryExtras(p.groceryExtras);
+        if (Array.isArray(p.customRecipes) && p.customRecipes.length > 0) {
+          setBaseRecipes((prev) => {
+            const map = new Map(prev.map((r) => [r.id, r]));
+            p.customRecipes.forEach((cr) => map.set(cr.id, cr));
+            return Array.from(map.values());
+          });
+        }
 
         setTimeout(() => {
           isRemoteUpdateRef.current = false;
@@ -2060,6 +2070,10 @@ function SabineAppContent() {
   // Stuur lokale wijzigingen automatisch door naar andere apparaten
   useEffect(() => {
     if (!cloudDb || !cloudUser || !syncRoom.trim() || isRemoteUpdateRef.current) return;
+    const seedIds = new Set(ALL_SEED_RECIPES.map((r) => r.id));
+    const customRecipes = baseRecipes.filter(
+      (r) => !seedIds.has(r.id) && !String(r.id).startsWith('shared-')
+    );
     const payload = {
       goals,
       logsByDate,
@@ -2071,7 +2085,8 @@ function SabineAppContent() {
       workoutHistory,
       activeSetsByEx,
       checkedGroceries,
-      groceryExtras
+      groceryExtras,
+      customRecipes
     };
     const hash = JSON.stringify(payload);
     if (hash === lastPushedHashRef.current) return;
@@ -2107,7 +2122,8 @@ function SabineAppContent() {
     workoutHistory,
     activeSetsByEx,
     checkedGroceries,
-    groceryExtras
+    groceryExtras,
+    baseRecipes
   ]);
 
   // Modals & Filters
@@ -2610,7 +2626,7 @@ function SabineAppContent() {
             </div>
             <p className="text-[11px] text-[#6E7570] flex items-center gap-1.5 mt-0.5">
               <ShieldCheck className="w-3.5 h-3.5 text-[#5B7A67]" />
-              Doel: 53,0 kg ({goals.kcal} kcal)
+              100% Zwanger-proof • Doel: 53,0 kg ({goals.kcal} kcal)
             </p>
           </div>
           <button
