@@ -1,0 +1,2662 @@
+[
+  {
+    "id": "prod-1",
+    "name": "Volle kwark",
+    "category": "Zuivel & Eieren",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 96,
+      "protein": 8.8,
+      "carbs": 3.6,
+      "fat": 4.8
+    },
+    "servings": [
+      {
+        "label": "1 schaaltje (150g)",
+        "grams": 150
+      },
+      {
+        "label": "1 bakje (250g)",
+        "grams": 250
+      }
+    ]
+  },
+  {
+    "id": "prod-2",
+    "name": "Magere kwark",
+    "category": "Zuivel & Eieren",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 52,
+      "protein": 8.9,
+      "carbs": 3.8,
+      "fat": 0.2
+    },
+    "servings": [
+      {
+        "label": "1 schaaltje (150g)",
+        "grams": 150
+      },
+      {
+        "label": "1 bakje (250g)",
+        "grams": 250
+      }
+    ]
+  },
+  {
+    "id": "prod-3",
+    "name": "Griekse yoghurt (10% vet)",
+    "category": "Zuivel & Eieren",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 118,
+      "protein": 4.5,
+      "carbs": 3.5,
+      "fat": 10.0
+    },
+    "servings": [
+      {
+        "label": "1 schaaltje (150g)",
+        "grams": 150
+      },
+      {
+        "label": "1 kom (250g)",
+        "grams": 250
+      }
+    ]
+  },
+  {
+    "id": "prod-4",
+    "name": "Volle yoghurt",
+    "category": "Zuivel & Eieren",
+    "defaultUnit": "ml",
+    "per100": {
+      "kcal": 61,
+      "protein": 3.5,
+      "carbs": 4.5,
+      "fat": 3.2
+    },
+    "servings": [
+      {
+        "label": "1 schaaltje (200ml)",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "prod-5",
+    "name": "Skyr naturel",
+    "category": "Zuivel & Eieren",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 63,
+      "protein": 11.0,
+      "carbs": 4.0,
+      "fat": 0.2
+    },
+    "servings": [
+      {
+        "label": "1 schaaltje (200g)",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "prod-6",
+    "name": "Cottage cheese (Hüttenkäse)",
+    "category": "Zuivel & Eieren",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 98,
+      "protein": 11.5,
+      "carbs": 3.2,
+      "fat": 4.3
+    },
+    "servings": [
+      {
+        "label": "1 bakje (200g)",
+        "grams": 200
+      },
+      {
+        "label": "2 eetlepels (50g)",
+        "grams": 50
+      }
+    ]
+  },
+  {
+    "id": "prod-7",
+    "name": "Volle melk",
+    "category": "Zuivel & Eieren",
+    "defaultUnit": "ml",
+    "per100": {
+      "kcal": 62,
+      "protein": 3.3,
+      "carbs": 4.7,
+      "fat": 3.5
+    },
+    "servings": [
+      {
+        "label": "1 glas (250ml)",
+        "grams": 250
+      }
+    ]
+  },
+  {
+    "id": "prod-8",
+    "name": "Halfvolle melk",
+    "category": "Zuivel & Eieren",
+    "defaultUnit": "ml",
+    "per100": {
+      "kcal": 46,
+      "protein": 3.4,
+      "carbs": 4.8,
+      "fat": 1.5
+    },
+    "servings": [
+      {
+        "label": "1 glas (250ml)",
+        "grams": 250
+      }
+    ]
+  },
+  {
+    "id": "prod-9",
+    "name": "Volle chocolademelk",
+    "category": "Zuivel & Eieren",
+    "defaultUnit": "ml",
+    "per100": {
+      "kcal": 85,
+      "protein": 3.2,
+      "carbs": 11.2,
+      "fat": 2.9
+    },
+    "servings": [
+      {
+        "label": "1 beker (250ml)",
+        "grams": 250
+      }
+    ]
+  },
+  {
+    "id": "prod-10",
+    "name": "Karnemelk",
+    "category": "Zuivel & Eieren",
+    "defaultUnit": "ml",
+    "per100": {
+      "kcal": 30,
+      "protein": 3.0,
+      "carbs": 3.6,
+      "fat": 0.4
+    },
+    "servings": [
+      {
+        "label": "1 glas (250ml)",
+        "grams": 250
+      }
+    ]
+  },
+  {
+    "id": "prod-11",
+    "name": "Havermelk (barista / vol)",
+    "category": "Zuivel & Eieren",
+    "defaultUnit": "ml",
+    "per100": {
+      "kcal": 59,
+      "protein": 1.0,
+      "carbs": 6.6,
+      "fat": 3.0
+    },
+    "servings": [
+      {
+        "label": "1 glas (250ml)",
+        "grams": 250
+      }
+    ]
+  },
+  {
+    "id": "prod-12",
+    "name": "Sojamelk ongezoet",
+    "category": "Zuivel & Eieren",
+    "defaultUnit": "ml",
+    "per100": {
+      "kcal": 33,
+      "protein": 3.3,
+      "carbs": 0.2,
+      "fat": 1.8
+    },
+    "servings": [
+      {
+        "label": "1 glas (250ml)",
+        "grams": 250
+      }
+    ]
+  },
+  {
+    "id": "prod-13",
+    "name": "Kippenei (gekookt of gebakken)",
+    "category": "Zuivel & Eieren",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 143,
+      "protein": 12.6,
+      "carbs": 0.7,
+      "fat": 9.9
+    },
+    "servings": [
+      {
+        "label": "1 ei (55g)",
+        "grams": 55
+      },
+      {
+        "label": "2 eieren (110g)",
+        "grams": 110
+      },
+      {
+        "label": "3 eieren (165g)",
+        "grams": 165
+      }
+    ]
+  },
+  {
+    "id": "prod-14",
+    "name": "Jonge kaas 48+ (gesmolten/verhit)",
+    "category": "Zuivel & Eieren",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 365,
+      "protein": 24.5,
+      "carbs": 0.0,
+      "fat": 29.8
+    },
+    "servings": [
+      {
+        "label": "1 plak (25g)",
+        "grams": 25
+      },
+      {
+        "label": "Handje geraspt (30g)",
+        "grams": 30
+      }
+    ]
+  },
+  {
+    "id": "prod-15",
+    "name": "Jong belegen kaas 48+",
+    "category": "Zuivel & Eieren",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 374,
+      "protein": 25.2,
+      "carbs": 0.0,
+      "fat": 30.5
+    },
+    "servings": [
+      {
+        "label": "1 plak (25g)",
+        "grams": 25
+      }
+    ]
+  },
+  {
+    "id": "prod-16",
+    "name": "Mozzarella (gepasteuriseerd)",
+    "category": "Zuivel & Eieren",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 250,
+      "protein": 18.0,
+      "carbs": 1.0,
+      "fat": 19.0
+    },
+    "servings": [
+      {
+        "label": "Halve bol (62g)",
+        "grams": 62
+      },
+      {
+        "label": "1 bol (125g)",
+        "grams": 125
+      }
+    ]
+  },
+  {
+    "id": "prod-17",
+    "name": "Feta (gepasteuriseerd)",
+    "category": "Zuivel & Eieren",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 264,
+      "protein": 14.2,
+      "carbs": 1.5,
+      "fat": 21.5
+    },
+    "servings": [
+      {
+        "label": "Portie (40g)",
+        "grams": 40
+      }
+    ]
+  },
+  {
+    "id": "prod-18",
+    "name": "Zuivelspread / Roomkaas naturel",
+    "category": "Zuivel & Eieren",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 235,
+      "protein": 5.5,
+      "carbs": 3.5,
+      "fat": 22.0
+    },
+    "servings": [
+      {
+        "label": "Voor 1 snee (20g)",
+        "grams": 20
+      }
+    ]
+  },
+  {
+    "id": "prod-19",
+    "name": "Zure room",
+    "category": "Zuivel & Eieren",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 198,
+      "protein": 2.8,
+      "carbs": 3.4,
+      "fat": 19.0
+    },
+    "servings": [
+      {
+        "label": "1 eetlepel (20g)",
+        "grams": 20
+      }
+    ]
+  },
+  {
+    "id": "prod-20",
+    "name": "Kookroom (vol)",
+    "category": "Zuivel & Eieren",
+    "defaultUnit": "ml",
+    "per100": {
+      "kcal": 205,
+      "protein": 2.5,
+      "carbs": 3.8,
+      "fat": 20.0
+    },
+    "servings": [
+      {
+        "label": "Scheut (50ml)",
+        "grams": 50
+      }
+    ]
+  },
+  {
+    "id": "prod-21",
+    "name": "Slagroom (ongeklopt)",
+    "category": "Zuivel & Eieren",
+    "defaultUnit": "ml",
+    "per100": {
+      "kcal": 335,
+      "protein": 2.1,
+      "carbs": 3.1,
+      "fat": 35.0
+    },
+    "servings": [
+      {
+        "label": "Scheutje (25ml)",
+        "grams": 25
+      }
+    ]
+  },
+  {
+    "id": "prod-22",
+    "name": "Vla (vanille/chocolade)",
+    "category": "Zuivel & Eieren",
+    "defaultUnit": "ml",
+    "per100": {
+      "kcal": 96,
+      "protein": 2.9,
+      "carbs": 14.5,
+      "fat": 2.8
+    },
+    "servings": [
+      {
+        "label": "1 schaaltje (150ml)",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "prod-23",
+    "name": "Volkorenbrood",
+    "category": "Brood & Granen",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 238,
+      "protein": 9.8,
+      "carbs": 42.5,
+      "fat": 2.1
+    },
+    "servings": [
+      {
+        "label": "1 snee (35g)",
+        "grams": 35
+      },
+      {
+        "label": "2 sneetjes (70g)",
+        "grams": 70
+      },
+      {
+        "label": "3 sneetjes (105g)",
+        "grams": 105
+      }
+    ]
+  },
+  {
+    "id": "prod-24",
+    "name": "Meergranenbrood",
+    "category": "Brood & Granen",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 252,
+      "protein": 10.2,
+      "carbs": 43.0,
+      "fat": 3.4
+    },
+    "servings": [
+      {
+        "label": "1 snee (35g)",
+        "grams": 35
+      },
+      {
+        "label": "2 sneetjes (70g)",
+        "grams": 70
+      },
+      {
+        "label": "3 sneetjes (105g)",
+        "grams": 105
+      }
+    ]
+  },
+  {
+    "id": "prod-25",
+    "name": "Witbrood",
+    "category": "Brood & Granen",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 248,
+      "protein": 8.5,
+      "carbs": 48.0,
+      "fat": 1.8
+    },
+    "servings": [
+      {
+        "label": "1 snee (35g)",
+        "grams": 35
+      },
+      {
+        "label": "2 sneetjes (70g)",
+        "grams": 70
+      }
+    ]
+  },
+  {
+    "id": "prod-26",
+    "name": "Zuurdesembrood",
+    "category": "Brood & Granen",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 245,
+      "protein": 9.0,
+      "carbs": 47.0,
+      "fat": 1.4
+    },
+    "servings": [
+      {
+        "label": "1 dikke snee (45g)",
+        "grams": 45
+      }
+    ]
+  },
+  {
+    "id": "prod-27",
+    "name": "Volkoren bolletje / puntje",
+    "category": "Brood & Granen",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 255,
+      "protein": 10.0,
+      "carbs": 45.0,
+      "fat": 3.0
+    },
+    "servings": [
+      {
+        "label": "1 bolletje (55g)",
+        "grams": 55
+      }
+    ]
+  },
+  {
+    "id": "prod-28",
+    "name": "Afbak-ciabatta / pistolet",
+    "category": "Brood & Granen",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 265,
+      "protein": 8.8,
+      "carbs": 51.0,
+      "fat": 2.2
+    },
+    "servings": [
+      {
+        "label": "1 broodje (75g)",
+        "grams": 75
+      },
+      {
+        "label": "1 ciabatta (125g)",
+        "grams": 125
+      }
+    ]
+  },
+  {
+    "id": "prod-29",
+    "name": "Meergranen bagel",
+    "category": "Brood & Granen",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 275,
+      "protein": 10.5,
+      "carbs": 51.0,
+      "fat": 2.6
+    },
+    "servings": [
+      {
+        "label": "1 bagel (85g)",
+        "grams": 85
+      }
+    ]
+  },
+  {
+    "id": "prod-30",
+    "name": "Croissant",
+    "category": "Brood & Granen",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 406,
+      "protein": 8.2,
+      "carbs": 45.0,
+      "fat": 21.0
+    },
+    "servings": [
+      {
+        "label": "1 croissant (55g)",
+        "grams": 55
+      }
+    ]
+  },
+  {
+    "id": "prod-31",
+    "name": "Turks brood (pide)",
+    "category": "Brood & Granen",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 270,
+      "protein": 8.5,
+      "carbs": 52.0,
+      "fat": 2.5
+    },
+    "servings": [
+      {
+        "label": "1 portie (100g)",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "prod-32",
+    "name": "Volkoren wrap (groot)",
+    "category": "Brood & Granen",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 298,
+      "protein": 8.8,
+      "carbs": 48.5,
+      "fat": 6.8
+    },
+    "servings": [
+      {
+        "label": "1 grote wrap (62g)",
+        "grams": 62
+      },
+      {
+        "label": "2 wraps (124g)",
+        "grams": 124
+      }
+    ]
+  },
+  {
+    "id": "prod-33",
+    "name": "Tortilla wrap (naturel)",
+    "category": "Brood & Granen",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 310,
+      "protein": 8.2,
+      "carbs": 52.0,
+      "fat": 7.2
+    },
+    "servings": [
+      {
+        "label": "1 grote wrap (62g)",
+        "grams": 62
+      }
+    ]
+  },
+  {
+    "id": "prod-34",
+    "name": "Volkoren cracker / knäckebröd",
+    "category": "Brood & Granen",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 365,
+      "protein": 11.5,
+      "carbs": 63.0,
+      "fat": 5.5
+    },
+    "servings": [
+      {
+        "label": "1 cracker (12g)",
+        "grams": 12
+      },
+      {
+        "label": "2 crackers (24g)",
+        "grams": 24
+      }
+    ]
+  },
+  {
+    "id": "prod-35",
+    "name": "Meergranen rijstwafel",
+    "category": "Brood & Granen",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 382,
+      "protein": 8.4,
+      "carbs": 78.0,
+      "fat": 3.2
+    },
+    "servings": [
+      {
+        "label": "1 wafel (8g)",
+        "grams": 8
+      },
+      {
+        "label": "2 wafels (16g)",
+        "grams": 16
+      }
+    ]
+  },
+  {
+    "id": "prod-36",
+    "name": "Havermout",
+    "category": "Brood & Granen",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 372,
+      "protein": 13.2,
+      "carbs": 60.5,
+      "fat": 6.9
+    },
+    "servings": [
+      {
+        "label": "1 portie (50g)",
+        "grams": 50
+      },
+      {
+        "label": "Grote kom (65g)",
+        "grams": 65
+      }
+    ]
+  },
+  {
+    "id": "prod-37",
+    "name": "Granola (noten/krokant)",
+    "category": "Brood & Granen",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 445,
+      "protein": 9.5,
+      "carbs": 61.0,
+      "fat": 16.5
+    },
+    "servings": [
+      {
+        "label": "1 portie (45g)",
+        "grams": 45
+      },
+      {
+        "label": "Topping (25g)",
+        "grams": 25
+      }
+    ]
+  },
+  {
+    "id": "prod-38",
+    "name": "Muesli (ongezoet)",
+    "category": "Brood & Granen",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 358,
+      "protein": 10.5,
+      "carbs": 63.0,
+      "fat": 5.8
+    },
+    "servings": [
+      {
+        "label": "1 portie (50g)",
+        "grams": 50
+      }
+    ]
+  },
+  {
+    "id": "prod-39",
+    "name": "Cornflakes",
+    "category": "Brood & Granen",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 378,
+      "protein": 7.0,
+      "carbs": 84.0,
+      "fat": 0.9
+    },
+    "servings": [
+      {
+        "label": "1 kom (40g)",
+        "grams": 40
+      }
+    ]
+  },
+  {
+    "id": "prod-40",
+    "name": "Witte rijst / Basmati (ongekookt)",
+    "category": "Brood & Granen",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 352,
+      "protein": 7.5,
+      "carbs": 77.5,
+      "fat": 0.8
+    },
+    "servings": [
+      {
+        "label": "1 portie (80g)",
+        "grams": 80
+      }
+    ]
+  },
+  {
+    "id": "prod-41",
+    "name": "Zilvervliesrijst (ongekookt)",
+    "category": "Brood & Granen",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 350,
+      "protein": 8.0,
+      "carbs": 72.5,
+      "fat": 2.4
+    },
+    "servings": [
+      {
+        "label": "1 portie (80g)",
+        "grams": 80
+      }
+    ]
+  },
+  {
+    "id": "prod-42",
+    "name": "Rijst (gekookt)",
+    "category": "Brood & Granen",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 130,
+      "protein": 2.7,
+      "carbs": 28.2,
+      "fat": 0.3
+    },
+    "servings": [
+      {
+        "label": "1 opscheplepel (60g)",
+        "grams": 60
+      },
+      {
+        "label": "1 bord portie (200g)",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "prod-43",
+    "name": "Volkoren pasta (ongekookt)",
+    "category": "Brood & Granen",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 348,
+      "protein": 12.5,
+      "carbs": 66.0,
+      "fat": 2.5
+    },
+    "servings": [
+      {
+        "label": "1 portie (80g)",
+        "grams": 80
+      }
+    ]
+  },
+  {
+    "id": "prod-44",
+    "name": "Witte pasta / Orzo (ongekookt)",
+    "category": "Brood & Granen",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 355,
+      "protein": 12.0,
+      "carbs": 71.5,
+      "fat": 1.5
+    },
+    "servings": [
+      {
+        "label": "1 portie (80g)",
+        "grams": 80
+      }
+    ]
+  },
+  {
+    "id": "prod-45",
+    "name": "Pasta (gekookt)",
+    "category": "Brood & Granen",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 148,
+      "protein": 5.0,
+      "carbs": 29.5,
+      "fat": 0.7
+    },
+    "servings": [
+      {
+        "label": "1 portie (200g)",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "prod-46",
+    "name": "Soba noodles (ongekookt)",
+    "category": "Brood & Granen",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 345,
+      "protein": 13.0,
+      "carbs": 69.0,
+      "fat": 1.2
+    },
+    "servings": [
+      {
+        "label": "1 bundel (80g)",
+        "grams": 80
+      }
+    ]
+  },
+  {
+    "id": "prod-47",
+    "name": "Udon noodles (kant-en-klaar)",
+    "category": "Brood & Granen",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 135,
+      "protein": 3.4,
+      "carbs": 28.0,
+      "fat": 0.5
+    },
+    "servings": [
+      {
+        "label": "1 pakje (200g)",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "prod-48",
+    "name": "Volkoren couscous (onbereid)",
+    "category": "Brood & Granen",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 352,
+      "protein": 12.2,
+      "carbs": 69.0,
+      "fat": 2.0
+    },
+    "servings": [
+      {
+        "label": "1 portie (75g)",
+        "grams": 75
+      }
+    ]
+  },
+  {
+    "id": "prod-49",
+    "name": "Quinoa (ongekookt)",
+    "category": "Brood & Granen",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 368,
+      "protein": 14.1,
+      "carbs": 64.2,
+      "fat": 6.1
+    },
+    "servings": [
+      {
+        "label": "1 portie (75g)",
+        "grams": 75
+      }
+    ]
+  },
+  {
+    "id": "prod-50",
+    "name": "Gnocchi (koelvers)",
+    "category": "Brood & Granen",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 162,
+      "protein": 3.8,
+      "carbs": 34.5,
+      "fat": 0.5
+    },
+    "servings": [
+      {
+        "label": "1 portie (225g)",
+        "grams": 225
+      }
+    ]
+  },
+  {
+    "id": "prod-51",
+    "name": "Aardappelen (gekookt)",
+    "category": "Brood & Granen",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 82,
+      "protein": 2.0,
+      "carbs": 17.5,
+      "fat": 0.1
+    },
+    "servings": [
+      {
+        "label": "3 aardappelen (200g)",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "prod-52",
+    "name": "Zoete aardappel (rauw/gepoft)",
+    "category": "Brood & Granen",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 86,
+      "protein": 1.6,
+      "carbs": 20.1,
+      "fat": 0.1
+    },
+    "servings": [
+      {
+        "label": "1 grote (250g)",
+        "grams": 250
+      }
+    ]
+  },
+  {
+    "id": "prod-53",
+    "name": "Krieltjes (gebakken/oven)",
+    "category": "Brood & Granen",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 115,
+      "protein": 2.2,
+      "carbs": 19.5,
+      "fat": 2.8
+    },
+    "servings": [
+      {
+        "label": "1 portie (200g)",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "prod-54",
+    "name": "Kipfilet (rauw/gewogen)",
+    "category": "Vlees, Vis & Vega",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 110,
+      "protein": 23.2,
+      "carbs": 0.0,
+      "fat": 1.8
+    },
+    "servings": [
+      {
+        "label": "1 portie (120g)",
+        "grams": 120
+      },
+      {
+        "label": "1 hele filet (160g)",
+        "grams": 160
+      }
+    ]
+  },
+  {
+    "id": "prod-55",
+    "name": "Kipfilet (gebakken / voorgegaard)",
+    "category": "Vlees, Vis & Vega",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 152,
+      "protein": 30.5,
+      "carbs": 0.5,
+      "fat": 3.1
+    },
+    "servings": [
+      {
+        "label": "1 portie (100g)",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "prod-56",
+    "name": "Kipdijfilet",
+    "category": "Vlees, Vis & Vega",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 158,
+      "protein": 19.8,
+      "carbs": 0.0,
+      "fat": 8.6
+    },
+    "servings": [
+      {
+        "label": "1 portie (125g)",
+        "grams": 125
+      }
+    ]
+  },
+  {
+    "id": "prod-57",
+    "name": "Rundergehakt (doorbakken)",
+    "category": "Vlees, Vis & Vega",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 218,
+      "protein": 20.5,
+      "carbs": 0.0,
+      "fat": 15.0
+    },
+    "servings": [
+      {
+        "label": "1 portie (115g)",
+        "grams": 115
+      }
+    ]
+  },
+  {
+    "id": "prod-58",
+    "name": "Mager rundergehakt",
+    "category": "Vlees, Vis & Vega",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 172,
+      "protein": 22.0,
+      "carbs": 0.0,
+      "fat": 9.2
+    },
+    "servings": [
+      {
+        "label": "1 portie (115g)",
+        "grams": 115
+      }
+    ]
+  },
+  {
+    "id": "prod-59",
+    "name": "Biefstuk / Runderreepjes (doorbakken)",
+    "category": "Vlees, Vis & Vega",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 142,
+      "protein": 24.5,
+      "carbs": 0.0,
+      "fat": 4.8
+    },
+    "servings": [
+      {
+        "label": "1 portie (125g)",
+        "grams": 125
+      }
+    ]
+  },
+  {
+    "id": "prod-60",
+    "name": "Achterham (verhit in tosti/gerecht)",
+    "category": "Vlees, Vis & Vega",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 118,
+      "protein": 18.5,
+      "carbs": 1.2,
+      "fat": 4.2
+    },
+    "servings": [
+      {
+        "label": "2 plakjes (40g)",
+        "grams": 40
+      }
+    ]
+  },
+  {
+    "id": "prod-61",
+    "name": "Kalkoenfilet (vleeswaar/gebakken)",
+    "category": "Vlees, Vis & Vega",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 106,
+      "protein": 21.5,
+      "carbs": 1.0,
+      "fat": 1.6
+    },
+    "servings": [
+      {
+        "label": "2 plakjes (40g)",
+        "grams": 40
+      }
+    ]
+  },
+  {
+    "id": "prod-62",
+    "name": "Spekblokjes (uitgebakken)",
+    "category": "Vlees, Vis & Vega",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 345,
+      "protein": 18.0,
+      "carbs": 0.5,
+      "fat": 30.0
+    },
+    "servings": [
+      {
+        "label": "Portie (40g)",
+        "grams": 40
+      }
+    ]
+  },
+  {
+    "id": "prod-63",
+    "name": "Verse zalmfilet (doorbakken)",
+    "category": "Vlees, Vis & Vega",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 208,
+      "protein": 20.4,
+      "carbs": 0.0,
+      "fat": 13.6
+    },
+    "servings": [
+      {
+        "label": "1 moot (125g)",
+        "grams": 125
+      }
+    ]
+  },
+  {
+    "id": "prod-64",
+    "name": "Tonijn uit blik (in water, uitgelekt)",
+    "category": "Vlees, Vis & Vega",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 108,
+      "protein": 24.5,
+      "carbs": 0.0,
+      "fat": 1.0
+    },
+    "servings": [
+      {
+        "label": "1 blikje uitgelekt (112g)",
+        "grams": 112
+      }
+    ]
+  },
+  {
+    "id": "prod-65",
+    "name": "Tonijn uit blik (in olie, uitgelekt)",
+    "category": "Vlees, Vis & Vega",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 189,
+      "protein": 25.0,
+      "carbs": 0.0,
+      "fat": 9.5
+    },
+    "servings": [
+      {
+        "label": "1 blikje uitgelekt (112g)",
+        "grams": 112
+      }
+    ]
+  },
+  {
+    "id": "prod-66",
+    "name": "Kabeljauwfilet (doorbakken)",
+    "category": "Vlees, Vis & Vega",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 85,
+      "protein": 19.0,
+      "carbs": 0.0,
+      "fat": 0.7
+    },
+    "servings": [
+      {
+        "label": "1 filet (125g)",
+        "grams": 125
+      }
+    ]
+  },
+  {
+    "id": "prod-67",
+    "name": "Garnalen (goed verhit/gebakken)",
+    "category": "Vlees, Vis & Vega",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 92,
+      "protein": 20.0,
+      "carbs": 0.5,
+      "fat": 1.0
+    },
+    "servings": [
+      {
+        "label": "1 portie (100g)",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "prod-68",
+    "name": "Tofu naturel",
+    "category": "Vlees, Vis & Vega",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 126,
+      "protein": 12.8,
+      "carbs": 1.9,
+      "fat": 7.5
+    },
+    "servings": [
+      {
+        "label": "1 portie (125g)",
+        "grams": 125
+      }
+    ]
+  },
+  {
+    "id": "prod-69",
+    "name": "Tempeh",
+    "category": "Vlees, Vis & Vega",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 192,
+      "protein": 19.0,
+      "carbs": 7.6,
+      "fat": 10.8
+    },
+    "servings": [
+      {
+        "label": "1 portie (100g)",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "prod-70",
+    "name": "Vegetarische kipstuckjes",
+    "category": "Vlees, Vis & Vega",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 145,
+      "protein": 18.5,
+      "carbs": 6.5,
+      "fat": 4.2
+    },
+    "servings": [
+      {
+        "label": "1 portie (100g)",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "prod-71",
+    "name": "Falafel (gebakken)",
+    "category": "Vlees, Vis & Vega",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 245,
+      "protein": 8.5,
+      "carbs": 26.0,
+      "fat": 11.0
+    },
+    "servings": [
+      {
+        "label": "5 stuks (100g)",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "prod-72",
+    "name": "Kikkererwten (uit blik/pot)",
+    "category": "Vlees, Vis & Vega",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 122,
+      "protein": 6.8,
+      "carbs": 16.5,
+      "fat": 2.2
+    },
+    "servings": [
+      {
+        "label": "1 portie (80g)",
+        "grams": 80
+      }
+    ]
+  },
+  {
+    "id": "prod-73",
+    "name": "Zwarte bonen (uit blik/pot)",
+    "category": "Vlees, Vis & Vega",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 114,
+      "protein": 7.5,
+      "carbs": 16.8,
+      "fat": 0.6
+    },
+    "servings": [
+      {
+        "label": "1 portie (80g)",
+        "grams": 80
+      }
+    ]
+  },
+  {
+    "id": "prod-74",
+    "name": "Kidneybonen (uit blik/pot)",
+    "category": "Vlees, Vis & Vega",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 112,
+      "protein": 7.6,
+      "carbs": 16.2,
+      "fat": 0.6
+    },
+    "servings": [
+      {
+        "label": "1 portie (80g)",
+        "grams": 80
+      }
+    ]
+  },
+  {
+    "id": "prod-75",
+    "name": "Linzen (uit blik/gekookt)",
+    "category": "Vlees, Vis & Vega",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 105,
+      "protein": 7.8,
+      "carbs": 15.0,
+      "fat": 0.5
+    },
+    "servings": [
+      {
+        "label": "1 portie (100g)",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "prod-76",
+    "name": "Edamame sojaboontjes",
+    "category": "Vlees, Vis & Vega",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 122,
+      "protein": 11.5,
+      "carbs": 7.2,
+      "fat": 5.0
+    },
+    "servings": [
+      {
+        "label": "1 handje (60g)",
+        "grams": 60
+      }
+    ]
+  },
+  {
+    "id": "prod-77",
+    "name": "Hummus naturel",
+    "category": "Vlees, Vis & Vega",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 245,
+      "protein": 6.5,
+      "carbs": 14.0,
+      "fat": 17.5
+    },
+    "servings": [
+      {
+        "label": "Voor 2 boterhammen (40g)",
+        "grams": 40
+      }
+    ]
+  },
+  {
+    "id": "prod-78",
+    "name": "Eiwitpoeder (Whey / Plantaardig)",
+    "category": "Vlees, Vis & Vega",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 385,
+      "protein": 78.0,
+      "carbs": 6.5,
+      "fat": 5.0
+    },
+    "servings": [
+      {
+        "label": "1 maatschep (30g)",
+        "grams": 30
+      },
+      {
+        "label": "Halve schep (15g)",
+        "grams": 15
+      }
+    ]
+  },
+  {
+    "id": "prod-79",
+    "name": "Pindakaas (100% pinda)",
+    "category": "Noten & Vetten",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 625,
+      "protein": 26.5,
+      "carbs": 12.0,
+      "fat": 51.0
+    },
+    "servings": [
+      {
+        "label": "1 eetlepel / 1 snee (15g)",
+        "grams": 15
+      },
+      {
+        "label": "Royale portie (25g)",
+        "grams": 25
+      }
+    ]
+  },
+  {
+    "id": "prod-80",
+    "name": "Amandelpasta / Notenpasta",
+    "category": "Noten & Vetten",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 635,
+      "protein": 21.0,
+      "carbs": 11.0,
+      "fat": 55.0
+    },
+    "servings": [
+      {
+        "label": "1 eetlepel (15g)",
+        "grams": 15
+      }
+    ]
+  },
+  {
+    "id": "prod-81",
+    "name": "Avocado",
+    "category": "Noten & Vetten",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 160,
+      "protein": 2.0,
+      "carbs": 1.8,
+      "fat": 14.7
+    },
+    "servings": [
+      {
+        "label": "Halve avocado (75g)",
+        "grams": 75
+      },
+      {
+        "label": "1 hele avocado (150g)",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "prod-82",
+    "name": "Ongezouten cashewnoten",
+    "category": "Noten & Vetten",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 585,
+      "protein": 18.2,
+      "carbs": 26.5,
+      "fat": 44.0
+    },
+    "servings": [
+      {
+        "label": "1 handje (25g)",
+        "grams": 25
+      }
+    ]
+  },
+  {
+    "id": "prod-83",
+    "name": "Walnoten",
+    "category": "Noten & Vetten",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 665,
+      "protein": 15.2,
+      "carbs": 7.0,
+      "fat": 65.0
+    },
+    "servings": [
+      {
+        "label": "1 handje (25g)",
+        "grams": 25
+      }
+    ]
+  },
+  {
+    "id": "prod-84",
+    "name": "Amandelen",
+    "category": "Noten & Vetten",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 605,
+      "protein": 21.2,
+      "carbs": 9.5,
+      "fat": 52.5
+    },
+    "servings": [
+      {
+        "label": "1 handje (25g)",
+        "grams": 25
+      }
+    ]
+  },
+  {
+    "id": "prod-85",
+    "name": "Pecannoten",
+    "category": "Noten & Vetten",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 691,
+      "protein": 9.2,
+      "carbs": 4.3,
+      "fat": 72.0
+    },
+    "servings": [
+      {
+        "label": "1 handje (20g)",
+        "grams": 20
+      }
+    ]
+  },
+  {
+    "id": "prod-86",
+    "name": "Gemengde noten (ongezouten)",
+    "category": "Noten & Vetten",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 625,
+      "protein": 18.5,
+      "carbs": 13.0,
+      "fat": 54.0
+    },
+    "servings": [
+      {
+        "label": "1 handje (25g)",
+        "grams": 25
+      }
+    ]
+  },
+  {
+    "id": "prod-87",
+    "name": "Pijnboompitten",
+    "category": "Noten & Vetten",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 673,
+      "protein": 13.7,
+      "carbs": 9.4,
+      "fat": 68.4
+    },
+    "servings": [
+      {
+        "label": "1 eetlepel (12g)",
+        "grams": 12
+      }
+    ]
+  },
+  {
+    "id": "prod-88",
+    "name": "Zonnebloempitten / Pompoenpitten",
+    "category": "Noten & Vetten",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 584,
+      "protein": 24.0,
+      "carbs": 12.0,
+      "fat": 49.0
+    },
+    "servings": [
+      {
+        "label": "1 eetlepel (12g)",
+        "grams": 12
+      }
+    ]
+  },
+  {
+    "id": "prod-89",
+    "name": "Gebroken lijnzaad",
+    "category": "Noten & Vetten",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 534,
+      "protein": 18.3,
+      "carbs": 1.6,
+      "fat": 42.2
+    },
+    "servings": [
+      {
+        "label": "1 eetlepel (10g)",
+        "grams": 10
+      }
+    ]
+  },
+  {
+    "id": "prod-90",
+    "name": "Chiazaad",
+    "category": "Noten & Vetten",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 486,
+      "protein": 16.5,
+      "carbs": 7.7,
+      "fat": 30.7
+    },
+    "servings": [
+      {
+        "label": "1 eetlepel (10g)",
+        "grams": 10
+      }
+    ]
+  },
+  {
+    "id": "prod-91",
+    "name": "Extra vierge olijfolie",
+    "category": "Noten & Vetten",
+    "defaultUnit": "ml",
+    "per100": {
+      "kcal": 884,
+      "protein": 0.0,
+      "carbs": 0.0,
+      "fat": 100.0
+    },
+    "servings": [
+      {
+        "label": "1 eetlepel (10ml)",
+        "grams": 10
+      }
+    ]
+  },
+  {
+    "id": "prod-92",
+    "name": "Roomboter / Bakboter",
+    "category": "Noten & Vetten",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 717,
+      "protein": 0.8,
+      "carbs": 0.5,
+      "fat": 81.0
+    },
+    "servings": [
+      {
+        "label": "Voor 1 snee / bakken (10g)",
+        "grams": 10
+      }
+    ]
+  },
+  {
+    "id": "prod-93",
+    "name": "Kokosmelk (vol, uit blik)",
+    "category": "Noten & Vetten",
+    "defaultUnit": "ml",
+    "per100": {
+      "kcal": 185,
+      "protein": 1.6,
+      "carbs": 2.8,
+      "fat": 18.5
+    },
+    "servings": [
+      {
+        "label": "1 portie (80ml)",
+        "grams": 80
+      }
+    ]
+  },
+  {
+    "id": "prod-94",
+    "name": "Banaan",
+    "category": "Fruit",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 89,
+      "protein": 1.1,
+      "carbs": 20.5,
+      "fat": 0.3
+    },
+    "servings": [
+      {
+        "label": "1 banaan (120g)",
+        "grams": 120
+      }
+    ]
+  },
+  {
+    "id": "prod-95",
+    "name": "Appel",
+    "category": "Fruit",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 52,
+      "protein": 0.3,
+      "carbs": 12.0,
+      "fat": 0.2
+    },
+    "servings": [
+      {
+        "label": "1 appel (135g)",
+        "grams": 135
+      }
+    ]
+  },
+  {
+    "id": "prod-96",
+    "name": "Peer",
+    "category": "Fruit",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 57,
+      "protein": 0.4,
+      "carbs": 12.5,
+      "fat": 0.1
+    },
+    "servings": [
+      {
+        "label": "1 peer (140g)",
+        "grams": 140
+      }
+    ]
+  },
+  {
+    "id": "prod-97",
+    "name": "Blauwe bessen",
+    "category": "Fruit",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 57,
+      "protein": 0.7,
+      "carbs": 12.2,
+      "fat": 0.3
+    },
+    "servings": [
+      {
+        "label": "1 handje (60g)",
+        "grams": 60
+      }
+    ]
+  },
+  {
+    "id": "prod-98",
+    "name": "Aardbeien",
+    "category": "Fruit",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 32,
+      "protein": 0.7,
+      "carbs": 5.5,
+      "fat": 0.3
+    },
+    "servings": [
+      {
+        "label": "1 schaaltje (100g)",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "prod-99",
+    "name": "Frambozen",
+    "category": "Fruit",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 52,
+      "protein": 1.2,
+      "carbs": 5.4,
+      "fat": 0.7
+    },
+    "servings": [
+      {
+        "label": "1 handje (60g)",
+        "grams": 60
+      }
+    ]
+  },
+  {
+    "id": "prod-100",
+    "name": "Mango (vers of diepvries)",
+    "category": "Fruit",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 60,
+      "protein": 0.8,
+      "carbs": 13.5,
+      "fat": 0.4
+    },
+    "servings": [
+      {
+        "label": "1 portie (125g)",
+        "grams": 125
+      }
+    ]
+  },
+  {
+    "id": "prod-101",
+    "name": "Druiven",
+    "category": "Fruit",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 69,
+      "protein": 0.7,
+      "carbs": 16.0,
+      "fat": 0.2
+    },
+    "servings": [
+      {
+        "label": "1 trosje (100g)",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "prod-102",
+    "name": "Mandarijn / Sinaasappel",
+    "category": "Fruit",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 47,
+      "protein": 0.8,
+      "carbs": 9.5,
+      "fat": 0.2
+    },
+    "servings": [
+      {
+        "label": "1 mandarijn (65g)",
+        "grams": 65
+      },
+      {
+        "label": "1 sinaasappel (130g)",
+        "grams": 130
+      }
+    ]
+  },
+  {
+    "id": "prod-103",
+    "name": "Kiwi",
+    "category": "Fruit",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 61,
+      "protein": 1.1,
+      "carbs": 11.5,
+      "fat": 0.5
+    },
+    "servings": [
+      {
+        "label": "1 kiwi (75g)",
+        "grams": 75
+      }
+    ]
+  },
+  {
+    "id": "prod-104",
+    "name": "Medjoul dadels (ontpit)",
+    "category": "Fruit",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 277,
+      "protein": 1.8,
+      "carbs": 68.0,
+      "fat": 0.2
+    },
+    "servings": [
+      {
+        "label": "1 dadel (20g)",
+        "grams": 20
+      },
+      {
+        "label": "3 dadels (60g)",
+        "grams": 60
+      }
+    ]
+  },
+  {
+    "id": "prod-105",
+    "name": "Rozijnen",
+    "category": "Fruit",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 299,
+      "protein": 3.1,
+      "carbs": 74.0,
+      "fat": 0.5
+    },
+    "servings": [
+      {
+        "label": "1 handje (25g)",
+        "grams": 25
+      }
+    ]
+  },
+  {
+    "id": "prod-106",
+    "name": "Broccoli",
+    "category": "Groenten",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 34,
+      "protein": 2.8,
+      "carbs": 4.0,
+      "fat": 0.4
+    },
+    "servings": [
+      {
+        "label": "1 portie (150g)",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "prod-107",
+    "name": "Spinazie (gewassen/roerbak)",
+    "category": "Groenten",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 23,
+      "protein": 2.9,
+      "carbs": 1.4,
+      "fat": 0.4
+    },
+    "servings": [
+      {
+        "label": "1 grote hand (100g)",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "prod-108",
+    "name": "Paprika",
+    "category": "Groenten",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 28,
+      "protein": 1.0,
+      "carbs": 4.6,
+      "fat": 0.3
+    },
+    "servings": [
+      {
+        "label": "1 paprika (150g)",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "prod-109",
+    "name": "Courgette",
+    "category": "Groenten",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 17,
+      "protein": 1.2,
+      "carbs": 2.1,
+      "fat": 0.3
+    },
+    "servings": [
+      {
+        "label": "Halve courgette (150g)",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "prod-110",
+    "name": "Cherrytomaatjes / Tomaat",
+    "category": "Groenten",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 18,
+      "protein": 0.9,
+      "carbs": 2.7,
+      "fat": 0.2
+    },
+    "servings": [
+      {
+        "label": "1 tomaat / handje (80g)",
+        "grams": 80
+      }
+    ]
+  },
+  {
+    "id": "prod-111",
+    "name": "Komkommer",
+    "category": "Groenten",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 15,
+      "protein": 0.7,
+      "carbs": 2.2,
+      "fat": 0.1
+    },
+    "servings": [
+      {
+        "label": "Kwart komkommer (80g)",
+        "grams": 80
+      }
+    ]
+  },
+  {
+    "id": "prod-112",
+    "name": "Champignons",
+    "category": "Groenten",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 22,
+      "protein": 3.1,
+      "carbs": 0.5,
+      "fat": 0.3
+    },
+    "servings": [
+      {
+        "label": "1 portie (100g)",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "prod-113",
+    "name": "Paksoi",
+    "category": "Groenten",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 13,
+      "protein": 1.5,
+      "carbs": 1.2,
+      "fat": 0.2
+    },
+    "servings": [
+      {
+        "label": "1 portie (150g)",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "prod-114",
+    "name": "Sperziebonen",
+    "category": "Groenten",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 31,
+      "protein": 1.8,
+      "carbs": 4.3,
+      "fat": 0.2
+    },
+    "servings": [
+      {
+        "label": "1 portie (150g)",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "prod-115",
+    "name": "Doperwten (diepvries)",
+    "category": "Groenten",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 81,
+      "protein": 5.4,
+      "carbs": 10.0,
+      "fat": 0.4
+    },
+    "servings": [
+      {
+        "label": "1 portie (100g)",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "prod-116",
+    "name": "Mais (uit blik)",
+    "category": "Groenten",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 86,
+      "protein": 3.2,
+      "carbs": 16.0,
+      "fat": 1.2
+    },
+    "servings": [
+      {
+        "label": "2 eetlepels (40g)",
+        "grams": 40
+      }
+    ]
+  },
+  {
+    "id": "prod-117",
+    "name": "Italiaanse / Oosterse roerbakgroenten",
+    "category": "Groenten",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 28,
+      "protein": 1.4,
+      "carbs": 4.2,
+      "fat": 0.3
+    },
+    "servings": [
+      {
+        "label": "1 portie (150g)",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "prod-118",
+    "name": "Tomatenblokjes / Passata (blik/pak)",
+    "category": "Groenten",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 26,
+      "protein": 1.3,
+      "carbs": 4.0,
+      "fat": 0.2
+    },
+    "servings": [
+      {
+        "label": "1 portie (150g)",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "prod-119",
+    "name": "Wortel / Snoepworteltjes",
+    "category": "Groenten",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 41,
+      "protein": 0.9,
+      "carbs": 7.0,
+      "fat": 0.2
+    },
+    "servings": [
+      {
+        "label": "1 portie (100g)",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "prod-120",
+    "name": "Bloemkool",
+    "category": "Groenten",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 25,
+      "protein": 1.9,
+      "carbs": 3.0,
+      "fat": 0.3
+    },
+    "servings": [
+      {
+        "label": "1 portie (150g)",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "prod-121",
+    "name": "Groene pesto",
+    "category": "Sauzen & Smaakmakers",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 475,
+      "protein": 4.8,
+      "carbs": 6.5,
+      "fat": 47.0
+    },
+    "servings": [
+      {
+        "label": "1 eetlepel (20g)",
+        "grams": 20
+      }
+    ]
+  },
+  {
+    "id": "prod-122",
+    "name": "Mayonaise",
+    "category": "Sauzen & Smaakmakers",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 680,
+      "protein": 1.1,
+      "carbs": 1.5,
+      "fat": 74.0
+    },
+    "servings": [
+      {
+        "label": "1 eetlepel (15g)",
+        "grams": 15
+      }
+    ]
+  },
+  {
+    "id": "prod-123",
+    "name": "Fritessaus",
+    "category": "Sauzen & Smaakmakers",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 285,
+      "protein": 0.8,
+      "carbs": 11.5,
+      "fat": 26.0
+    },
+    "servings": [
+      {
+        "label": "1 eetlepel (15g)",
+        "grams": 15
+      }
+    ]
+  },
+  {
+    "id": "prod-124",
+    "name": "Tomatenketchup",
+    "category": "Sauzen & Smaakmakers",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 112,
+      "protein": 1.2,
+      "carbs": 25.0,
+      "fat": 0.2
+    },
+    "servings": [
+      {
+        "label": "1 eetlepel (15g)",
+        "grams": 15
+      }
+    ]
+  },
+  {
+    "id": "prod-125",
+    "name": "Satésaus (kant-en-klaar)",
+    "category": "Sauzen & Smaakmakers",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 235,
+      "protein": 7.5,
+      "carbs": 19.0,
+      "fat": 14.0
+    },
+    "servings": [
+      {
+        "label": "1 portie (50g)",
+        "grams": 50
+      }
+    ]
+  },
+  {
+    "id": "prod-126",
+    "name": "Teriyakisaus",
+    "category": "Sauzen & Smaakmakers",
+    "defaultUnit": "ml",
+    "per100": {
+      "kcal": 115,
+      "protein": 4.5,
+      "carbs": 23.0,
+      "fat": 0.1
+    },
+    "servings": [
+      {
+        "label": "2 eetlepels (30ml)",
+        "grams": 30
+      }
+    ]
+  },
+  {
+    "id": "prod-127",
+    "name": "Ketjap manis",
+    "category": "Sauzen & Smaakmakers",
+    "defaultUnit": "ml",
+    "per100": {
+      "kcal": 245,
+      "protein": 3.5,
+      "carbs": 56.0,
+      "fat": 0.1
+    },
+    "servings": [
+      {
+        "label": "1 eetlepel (15ml)",
+        "grams": 15
+      }
+    ]
+  },
+  {
+    "id": "prod-128",
+    "name": "Sojasaus",
+    "category": "Sauzen & Smaakmakers",
+    "defaultUnit": "ml",
+    "per100": {
+      "kcal": 53,
+      "protein": 8.0,
+      "carbs": 4.9,
+      "fat": 0.1
+    },
+    "servings": [
+      {
+        "label": "1 eetlepel (15ml)",
+        "grams": 15
+      }
+    ]
+  },
+  {
+    "id": "prod-129",
+    "name": "Zongedroogde tomaatjes op olie",
+    "category": "Sauzen & Smaakmakers",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 258,
+      "protein": 5.0,
+      "carbs": 15.0,
+      "fat": 19.0
+    },
+    "servings": [
+      {
+        "label": "Portie (25g)",
+        "grams": 25
+      }
+    ]
+  },
+  {
+    "id": "prod-130",
+    "name": "Honing",
+    "category": "Zoet & Snacks",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 304,
+      "protein": 0.3,
+      "carbs": 82.0,
+      "fat": 0.0
+    },
+    "servings": [
+      {
+        "label": "1 eetlepel (15g)",
+        "grams": 15
+      }
+    ]
+  },
+  {
+    "id": "prod-131",
+    "name": "Appelstroop / Schenkstroop",
+    "category": "Zoet & Snacks",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 295,
+      "protein": 0.5,
+      "carbs": 72.0,
+      "fat": 0.1
+    },
+    "servings": [
+      {
+        "label": "Voor 1 snee (15g)",
+        "grams": 15
+      }
+    ]
+  },
+  {
+    "id": "prod-132",
+    "name": "Jam",
+    "category": "Zoet & Snacks",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 245,
+      "protein": 0.4,
+      "carbs": 60.0,
+      "fat": 0.1
+    },
+    "servings": [
+      {
+        "label": "Voor 1 snee (15g)",
+        "grams": 15
+      }
+    ]
+  },
+  {
+    "id": "prod-133",
+    "name": "Chocoladepasta (hazelnoot)",
+    "category": "Zoet & Snacks",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 539,
+      "protein": 6.3,
+      "carbs": 57.5,
+      "fat": 30.9
+    },
+    "servings": [
+      {
+        "label": "Voor 1 snee (15g)",
+        "grams": 15
+      }
+    ]
+  },
+  {
+    "id": "prod-134",
+    "name": "Pure chocolade (70%+)",
+    "category": "Zoet & Snacks",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 565,
+      "protein": 7.8,
+      "carbs": 34.0,
+      "fat": 42.0
+    },
+    "servings": [
+      {
+        "label": "2 blokjes (20g)",
+        "grams": 20
+      }
+    ]
+  },
+  {
+    "id": "prod-135",
+    "name": "Melkchocolade",
+    "category": "Zoet & Snacks",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 535,
+      "protein": 7.6,
+      "carbs": 59.0,
+      "fat": 29.7
+    },
+    "servings": [
+      {
+        "label": "2 blokjes (20g)",
+        "grams": 20
+      }
+    ]
+  },
+  {
+    "id": "prod-136",
+    "name": "Eierkoek",
+    "category": "Zoet & Snacks",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 292,
+      "protein": 6.8,
+      "carbs": 61.0,
+      "fat": 2.2
+    },
+    "servings": [
+      {
+        "label": "1 eierkoek (45g)",
+        "grams": 45
+      }
+    ]
+  },
+  {
+    "id": "prod-137",
+    "name": "Ontbijtkoek",
+    "category": "Zoet & Snacks",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 298,
+      "protein": 3.5,
+      "carbs": 68.0,
+      "fat": 1.0
+    },
+    "servings": [
+      {
+        "label": "1 plak (30g)",
+        "grams": 30
+      }
+    ]
+  },
+  {
+    "id": "prod-138",
+    "name": "Stroopwafel",
+    "category": "Zoet & Snacks",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 445,
+      "protein": 4.2,
+      "carbs": 64.0,
+      "fat": 19.0
+    },
+    "servings": [
+      {
+        "label": "1 stroopwafel (39g)",
+        "grams": 39
+      }
+    ]
+  },
+  {
+    "id": "prod-139",
+    "name": "Bananenbrood (plak)",
+    "category": "Zoet & Snacks",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 285,
+      "protein": 6.5,
+      "carbs": 42.0,
+      "fat": 9.8
+    },
+    "servings": [
+      {
+        "label": "1 plak (65g)",
+        "grams": 65
+      }
+    ]
+  },
+  {
+    "id": "prod-140",
+    "name": "Eiwitreep / Notenreep",
+    "category": "Zoet & Snacks",
+    "defaultUnit": "g",
+    "per100": {
+      "kcal": 415,
+      "protein": 28.0,
+      "carbs": 35.0,
+      "fat": 16.5
+    },
+    "servings": [
+      {
+        "label": "1 reep (45g)",
+        "grams": 45
+      }
+    ]
+  },
+  {
+    "id": "prod-141",
+    "name": "Sinaasappelsap / Appelsap",
+    "category": "Dranken",
+    "defaultUnit": "ml",
+    "per100": {
+      "kcal": 44,
+      "protein": 0.5,
+      "carbs": 10.2,
+      "fat": 0.1
+    },
+    "servings": [
+      {
+        "label": "1 glas (200ml)",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "prod-142",
+    "name": "Smoothie (fruit & zuivel)",
+    "category": "Dranken",
+    "defaultUnit": "ml",
+    "per100": {
+      "kcal": 68,
+      "protein": 2.2,
+      "carbs": 12.5,
+      "fat": 0.9
+    },
+    "servings": [
+      {
+        "label": "1 flesje/glas (250ml)",
+        "grams": 250
+      }
+    ]
+  }
+]
